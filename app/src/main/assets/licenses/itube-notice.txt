@@ -1,0 +1,3 @@
+Player transport icons and fullscreen gestures adapted from iTube.
+https://github.com/d0x-dev/itube/tree/dc4b45c59fe8deb26a8896b76983be483056051a
+License: GNU GPL v3. See itube-GPL-3.0.txt.
