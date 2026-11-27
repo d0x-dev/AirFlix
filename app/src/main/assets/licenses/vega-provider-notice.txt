@@ -1,0 +1,2 @@
+The bundled Airflix provider uses the Vega 2.52 extension from Zenda-Cross/vega-providers.
+https://github.com/Zenda-Cross/vega-providers/tree/708df00910ae8e2967498843f49b11cf78503773/providers/vega

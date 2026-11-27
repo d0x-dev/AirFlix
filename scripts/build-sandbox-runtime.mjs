@@ -7,8 +7,8 @@
  *  2. bundle the document (worker supervisor), inlining pass 1 as
  *     `__WORKER_SOURCE__` so the WebView needs no extra network or file access
  *
- * Output is committed as a generated .ts module so Metro can bundle it with the
- * app and no runtime file access is required.
+ * The Kotlin asset exporter reads the generated module and packages the sandbox
+ * alongside the built-in provider.
  */
 import {build} from 'esbuild';
 import {mkdirSync, writeFileSync} from 'node:fs';
@@ -28,6 +28,7 @@ const outFile = join(
 );
 
 const shared = {
+  nodePaths: [join(scriptDir, 'node_modules')],
   bundle: true,
   format: /** @type {const} */ ('iife'),
   platform: /** @type {const} */ ('browser'),
@@ -61,7 +62,7 @@ const main = async () => {
     outFile,
     `// GENERATED FILE - do not edit.\n` +
       `// Produced by scripts/build-sandbox-runtime.mjs from src/lib/sandbox/runtime.\n` +
-      `// Run \`npm run build:sandbox\` after changing the runtime sources.\n\n` +
+      `// Run \`npm --prefix scripts run build:sandbox\` after changing the runtime sources.\n\n` +
       `export const SANDBOX_RUNTIME = ${JSON.stringify(documentSource)};\n`,
     'utf8',
   );

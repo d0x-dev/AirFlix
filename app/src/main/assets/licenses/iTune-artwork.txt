@@ -1,0 +1,3 @@
+The ic_settings_* vector artwork is from iTune by DxV Studio, AirBeats and Dark.
+https://github.com/d0x-dev/itune
+The included iTune artwork is distributed under GPL-3.0. See iTune-GPL-3.0.txt.

@@ -76,45 +76,27 @@
 
 ## 🛠️ Build from Source
 
-Ready to build AirFlix yourself? Follow our comprehensive guide below.
-
-### Prerequisites
-
-- [Node.js (>= 18)](https://nodejs.org/en/)
-- [React Native Environment Setup](https://reactnative.dev/docs/set-up-your-environment)
-- [Git](https://git-scm.com/)
-- Expo CLI
-
-### 🚀 Build Steps
+Use JDK 17 and Android SDK 35. From the repository root, build the Kotlin debug APK with the Gradle wrapper.
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/d0x-dev/AirFlix.git
+./gradlew :app:assembleDebug
+```
 
-# 2. Navigate into the project
-cd AirFlix
+On Windows, run `gradlew.bat :app:assembleDebug`. The APK is written to `app/build/outputs/apk/debug/`.
 
-# 3. Install dependencies
-npm install
+To regenerate the bundled provider runtime after editing its TypeScript sources, run these commands from the repository root.
 
-# 4. Prebuild Native Directories
-npx expo prebuild -p android --clean
-
-# 5. Open Metro Dev Server and run
-npm run android
+```bash
+npm --prefix scripts ci
+npm --prefix scripts run build:sandbox
+npm --prefix scripts run build:kotlin-runtime
 ```
 
 ---
 
 ## 🏗️ Stack
 
-<p align="left">
-<a href="https://reactnative.dev/"><img src="https://custom-icon-badges.demolab.com/badge/-React_Native-287aad?style=for-the-badge&logo=react&logoColor=white" alt="React-Native"/></a>
-<a href="https://www.typescriptlang.org/"><img src="https://custom-icon-badges.demolab.com/badge/Typescript-3078C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/></a>
-<a href="https://www.nativewind.dev/"><img src="https://custom-icon-badges.demolab.com/badge/Native_Wind-0CA6E9?style=for-the-badge&logo=tailwind&logoColor=white" alt="NativeWind"/></a>
-<a href="https://reactnavigation.org/"><img src="https://custom-icon-badges.demolab.com/badge/React_Navigation-6838d9?style=for-the-badge&logo=menu&logoColor=white" alt="React-Navigation"/></a>
-<a href="https://docs.expo.dev/modules/overview/"><img src="https://custom-icon-badges.demolab.com/badge/Expo_Modules-black?style=for-the-badge&logo=expo&logoColor=white" alt="Expo-Modules"/></a>
-</p>
+The Android app uses Kotlin, Jetpack Compose, and Media3. The TypeScript provider sandbox is bundled into the APK as a WebView asset.
 
 ---
 

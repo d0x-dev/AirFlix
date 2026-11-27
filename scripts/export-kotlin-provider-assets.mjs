@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+const root = new URL('../', import.meta.url);
+const read=p=>fs.readFileSync(new URL(p, root),'utf8');
+const out=fileURLToPath(new URL('app/src/main/assets/legacy/', root));
+fs.mkdirSync(out,{recursive:true});
+const runtime=JSON.parse(read('src/lib/sandbox/generated/sandboxRuntime.generated.ts').split('export const SANDBOX_RUNTIME = ')[1].trim().replace(/;$/, ''));
+fs.writeFileSync(out+'sandbox.html',`<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><script>${runtime.replace(/<\/script/gi,'<\\/script')}</script>`);
+const bundle=JSON.parse(read('src/lib/services/builtinAirflix.ts').split('export const builtinAirflix = ')[1].trim().replace(/;$/,'').replace(/,\s*}$/, '}'));
+for(const k of ['posts','meta','catalog','stream','episodes']) if(bundle[k]) fs.writeFileSync(out+k+'.js',bundle[k]);
