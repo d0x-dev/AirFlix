@@ -1,17 +1,1531 @@
-GNU GENERAL PUBLIC LICENSE
-Version 3, 29 June 2007
+AIRFLIX COMPREHENSIVE SOFTWARE LICENSE AND RIGHTS RESERVATION AGREEMENT
 
-Copyright (C) 2026 d0x-dev <tstarkx103@gmail.com>. All rights reserved.
+Version 2.4.0-STRICT (November 2026)
+Primary Copyright (C) 2024-2026 d0x-dev <tstarkx103@gmail.com>.
+All Rights Strictly Reserved Across All Jurisdictions.
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
+================================================================================
+                               PREAMBLE AND PURPOSE
+================================================================================
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU General Public License for more details.
+This document constitutes a binding, legally enforceable software license and
+intellectual property rights reservation agreement (hereinafter referred to as
+the "Agreement" or "License") by and between:
 
-You should have received a copy of the GNU General Public License
-along with this program. If not, see <https://www.gnu.org/licenses/>.
+    d0x-dev (hereinafter "Licensor", "Author", "Primary Maintainer", or
+    "Copyright Holder", reachable at tstarkx103@gmail.com and via the official
+    repository at https://github.com/d0x-dev/AirFlix),
+
+and
+
+    Any individual, company, corporate entity, automated process, agent, system,
+    organization, or syndicate (hereinafter "Licensee", "User", "Recipient", or
+    "You") accessing, obtaining, downloading, cloning, compiling, installing,
+    executing, inspecting, modifying, distributing, conveying, or otherwise
+    utilizing the software suite formally designated as "AirFlix" (including but
+    not limited to its source code, build scripts, native Kotlin implementations,
+    Jetpack Compose UI systems, ExoPlayer/Media3 extensions, network extractors,
+    graphics assets, documentation, metadata, API bindings, and binaries).
+
+THE PURPOSE OF THIS AGREEMENT IS TO AFFORD UNCOMPROMISING PROTECTION TO THE
+ORIGINAL ARCHITECTURE, SOURCE CODE, BRAND IDENTITY, AND INTELLECTUAL PROPERTY
+CREATED AND MAINTAINED BY THE COPYRIGHT HOLDER, WHILE MANDATING STRICT COPYLEFT
+RECIPROCITY, CODE DISCLOSURE, RESPONSIBLE CONDUCT, AND UNCONDITIONAL INDEMNITY
+ACROSS ANY DERIVATIVE DEPLOYMENT, FORK, OR DISTRIBUTION.
+
+BY INTERACTING WITH, CLONING, DOWNLOADING, COMPILING, OR RUNNING ANY PORTION OF
+AIRFLIX, YOU UNCONDITIONALLY ACCEDE TO AND AGREE TO BE BOUND BY ALL TERMS AND
+CONDITIONS ENUMERATED IN THE ARTICLES HEREINAFTER SET FORTH. IF YOU DO NOT AGREE
+UNRESERVEDLY WITH EACH AND EVERY TERM, CONDITION, AND PROHIBITION STATED IN THIS
+AGREEMENT, YOU ARE FORBIDDEN FROM DOWNLOADING, COMPILING, EXECUTING, COPYING,
+MODIFYING, OR DISTRIBUTING ANY PORTION OF THIS SOFTWARE.
+
+================================================================================
+                               TABLE OF ARTICLES
+================================================================================
+
+    Article  1: Definitional Framework and Statutory Terminology
+    Article  2: Attribution and Primary Copyright Reservation
+    Article  3: Express Scope of License and Grant of Rights
+    Article  4: Mandatory Copyleft Reciprocity and Full Source Disclosure
+    Article  5: Intellectual Property and Proprietary Rights Retention
+    Article  6: Reverse Engineering, Decompilation, and Anti-Circumvention
+    Article  7: Network Scrapers, Extractors, and Third-Party Provider Modules
+    Article  8: Distribution, Conveyance, Sublicensing, and Redistribution
+    Article  9: Modified Works, Derivative Implementations, and Forks
+    Article 10: Prohibition of Commercial Exploitation and Unfair Competition
+    Article 11: Trademarks, Service Marks, Logos, and Branding Integrity
+    Article 12: Contributor Assignment and Contributor License Governance
+    Article 13: Telemetry, Sandbox Security, Privacy, and Local Execution
+    Article 14: Patent Defense, Retaliation, and Cross-Licensing Bar
+    Article 15: DRM, Trusted Computing, and Anti-Tivoization Mandates
+    Article 16: Verification, Attestation, and Compliance Auditing
+    Article 17: Disclaimer of Warranties and Quality Representations
+    Article 18: Comprehensive Limitation of Liability and Damages Cap
+    Article 19: Indemnification and Defense Obligations
+    Article 20: Termination, Remedies, Injunctive Relief, and Revocation
+    Article 21: Governing Law, International Treaties, and Dispute Resolution
+    Article 22: Severability, Integration, and Non-Waiver
+    Article 23: Statutory Compliance and Export Controls
+    Article 24: Execution, Notice, and Official Communication Protocol
+
+================================================================================
+          ARTICLE 1: DEFINITIONAL FRAMEWORK AND STATUTORY TERMINOLOGY           
+================================================================================
+
+--- [ Section 1.1 - The Software ] ---
+
+    'The Software' or 'AirFlix' refers to all computer software files, source
+    code files, header files, build automation definitions, configuration
+    manifests, asset packs, vector graphics, layouts, UI designs, shader
+    scripts, unit tests, integration harnesses, documentation, and compiled
+    binary packages distributed under or originating from the AirFlix
+    repository maintained by d0x-dev at https://github.com/d0x-dev/AirFlix.
+
+    The Software explicitly includes, without limitation, the native Android
+    Kotlin application layer, Jetpack Compose UI state machines, gesture
+    detectors, custom playback renderers, ambient lighting shaders,
+    HTTP/HLS/DASH media extractors, download repositories, caching tiers, and
+    all ancillary libraries developed by the Primary Author.
+
+--- [ Section 1.2 - Licensor and Copyright Holder ] ---
+
+    'Licensor', 'Copyright Holder', 'Primary Maintainer', or 'Author' refers
+    solely, exclusively, and indivisibly to d0x-dev, reachable via official
+    electronic mail at tstarkx103@gmail.com and via the GitHub repository
+    https://github.com/d0x-dev/AirFlix.
+
+    No contributor, fork maintainer, redistributor, packager, downstream user,
+    or third-party sponsor shall be deemed to hold superior, equal, or joint
+    copyright ownership over the overarching architectural design, trademark,
+    or canonical source tree unless formally granted in an explicit, notarized
+    written instrument signed by d0x-dev.
+
+--- [ Section 1.3 - Licensee and User ] ---
+
+    'Licensee', 'You', or 'User' denotes any natural person, juristic person,
+    corporation, unincorporated association, partnership, automated web
+    crawler, mirror service, package repository, or agent that exercises any
+    privilege or executes any operation on or with the Software.
+
+    Any access to, transmission of, or execution of the Software constitutes
+    conclusive proof of your legal capacity and informed consent to be bound
+    by the obligations established herein.
+
+--- [ Section 1.4 - Source Code Form ] ---
+
+    'Source Code Form' means the preferred form of the work for making
+    modifications to it, including all corresponding native Kotlin files
+    (.kt), Gradle build files (.kts, .gradle), ProGuard rules, XML manifests,
+    vector assets, and any scripts used to control compilation and
+    installation of the executable.
+
+    Source Code Form does not include obfuscated code, precompiled
+    intermediate representations (such as .dex, .class, or minified
+    assemblies), or partial snippets stripped of contextual build pipelines.
+
+--- [ Section 1.5 - Binary or Executable Form ] ---
+
+    'Binary Form', 'Object Code', or 'Executable Form' signifies any
+    non-source form of the Software produced by compiling, assembling,
+    linking, packing, or translating the Source Code Form, including Android
+    Application Packages (.apk), Android App Bundles (.aab), JAR archives, or
+    native shared libraries (.so).
+
+--- [ Section 1.6 - Conveyance and Distribution ] ---
+
+    'Convey' or 'Distribute' means any act of transferring, uploading,
+    hosting, streaming, copying, sideloading, transmitting over a network,
+    publishing to an app store, mirroring, or making available to third
+    parties a copy of the Software, whether in Source Code Form or Binary
+    Form, with or without charge.
+
+--- [ Section 1.7 - Derivative Work and Modification ] ---
+
+    'Derivative Work', 'Modified Work', or 'Modification' means any software,
+    application, library, module, patch, or bundle that is based on, derived
+    from, incorporates, subclasses, wraps, binds to, or adapts any significant
+    portion of the Software.
+
+    This includes any fork, rebranding, custom UI skin, altered extractor
+    engine, stripped build, or alternative distribution targeting alternative
+    operating systems, devices, or platforms.
+
+--- [ Section 1.8 - Corresponding Source ] ---
+
+    'Corresponding Source' for a work in Object Code Form means all the source
+    code needed to generate, install, and (for an executable work) run the
+    object code and to modify the work, including scripts to control those
+    activities and exact dependency manifests.
+
+
+================================================================================
+            ARTICLE 2: ATTRIBUTION AND PRIMARY COPYRIGHT RESERVATION            
+================================================================================
+
+--- [ Section 2.1 - Absolute Reservation of Rights ] ---
+
+    The Licensor, d0x-dev <tstarkx103@gmail.com>, hereby reserves all rights,
+    title, interest, ownership, and copyright in and to the Software, except
+    for those limited, non-exclusive rights explicitly granted in Article 3
+    herein.
+
+    Nothing in this Agreement shall be interpreted as transferring, conveying,
+    alienating, or relinquishing any underlying intellectual property rights,
+    patent rights, trade secret protections, or trademark ownership belonging
+    to the Licensor.
+
+    All rights not expressly granted to the Licensee by this Agreement remain
+    wholly, unconditionally, and permanently reserved by the Author.
+
+--- [ Section 2.2 - Mandatory Copyright and Notice Retention ] ---
+
+    Every copy, modification, subcomponent, and derivative compilation of the
+    Software conveyed, shared, distributed, or published must prominently
+    retain, without alteration or excision, all original copyright notices,
+    license texts, and attribution headers.
+
+    The header 'Copyright (C) 2024-2026 d0x-dev <tstarkx103@gmail.com>. All
+    rights reserved.' must remain intact at the head of every source file,
+    within the primary repository root, and within the user-facing 'About' or
+    'Settings' panel of any compiled executable application.
+
+    You are expressly prohibited from removing, obscuring, defacing, altering,
+    or relocating any copyright notice, license indicator, repository
+    hyperlink, or author credit embedded within the UI or source code.
+
+--- [ Section 2.3 - Attribution in Derived User Interfaces ] ---
+
+    Any user interface derived from the Software must display visible and
+    legible attribution to 'AirFlix by d0x-dev' in the primary settings, about
+    dialog, or information panel.
+
+    The attribution must provide a functioning hyperlink or legible URL
+    pointing directly to the canonical source repository at
+    https://github.com/d0x-dev/AirFlix.
+
+    Suppressing, concealing, or diminishing the visibility of this attribution
+    constitutes an immediate, incurable breach of this License.
+
+
+================================================================================
+            ARTICLE 3: EXPRESS SCOPE OF LICENSE AND GRANT OF RIGHTS             
+================================================================================
+
+--- [ Section 3.1 - Non-Exclusive Grant of License ] ---
+
+    Subject to the terms, conditions, reciprocity mandates, and limitations
+    set forth in this Agreement, the Licensor hereby grants to the Licensee a
+    worldwide, royalty-free, non-exclusive, revocable license to:
+
+    (a) Run, execute, and personally use the Software for private,
+    educational, non-commercial purposes;
+
+    (b) Study, inspect, and analyze the Source Code Form of the Software in
+    accordance with security research best practices;
+
+    (c) Modify, enhance, adapt, and translate the Software solely under the
+    strict copyleft requirements outlined in Article 4 and Article 9;
+
+    (d) Distribute verbatim copies of the Software in Source Code Form,
+    provided such distribution strictly complies with Article 8.
+
+--- [ Section 3.2 - Revocable Nature of Grant ] ---
+
+    The license granted herein is conditioned upon strict and ongoing
+    compliance with every provision of this Agreement.
+
+    Any failure to comply with any requirement, including failure to release
+    full source code of modifications or attempting unauthorized commercial
+    monetization, automatically, immediately, and permanently revokes all
+    rights granted hereunder without the requirement of formal written notice.
+
+--- [ Section 3.3 - No Grant of Trademark Rights ] ---
+
+    This License does not grant any permission to use the trade names,
+    trademarks, service marks, logos, or icon designs of the Licensor or the
+    Software, except as required for reasonable and customary attribution as
+    mandated in Article 2 and Article 11.
+
+    The name 'AirFlix', the AirFlix logo, and all associated iconography
+    remain the exclusive proprietary property of d0x-dev.
+
+
+================================================================================
+      ARTICLE 4: MANDATORY COPYLEFT RECIPROCITY AND FULL SOURCE DISCLOSURE      
+================================================================================
+
+--- [ Section 4.1 - Strict Copyleft Reciprocity ] ---
+
+    The Software is licensed under strict copyleft principles aligned with the
+    spirit of the GNU General Public License version 3 (GPLv3).
+
+    If You convey, distribute, publish, host, or make publicly available any
+    copy of the Software, or any work based upon or containing any portion of
+    the Software, You are legally and unconditionally bound to provide the
+    complete Corresponding Source code of that entire work to all recipients.
+
+    You may not impose any further restrictions on the exercise of the rights
+    granted or affirmed under this License. You may not impose any license
+    fee, royalty, non-disclosure agreement, or access barrier upon the
+    distribution of the Corresponding Source.
+
+--- [ Section 4.2 - Means of Source Code Disclosure ] ---
+
+    You must convey the Corresponding Source under the conditions of this
+    Agreement in one of the following approved ways:
+
+    (a) Convey the object code in, or embodied in, a physical or digital
+    product accompanied by the Corresponding Source fixed on a durable
+    physical medium customarily used for software interchange;
+
+    (b) Convey the object code accompanied by a written offer, valid for at
+    least three (3) years and valid for as long as you offer spare parts or
+    customer support for that product model, to give anyone who possesses the
+    object code either a copy of the Corresponding Source on a durable
+    physical medium or access to copy the Corresponding Source from a network
+    server at no charge;
+
+    (c) Convey individual copies of the object code with a copy of the written
+    offer to provide the Corresponding Source; or
+
+    (d) Convey the object code by offering access from a designated place
+    (gratis or for a charge), and offer equivalent access to the Corresponding
+    Source in the same way through the same place at no further charge.
+
+--- [ Section 4.3 - Integrity of Corresponding Source ] ---
+
+    The Corresponding Source must be complete, un-obfuscated, and directly
+    compilable into an executable identical in function to the distributed
+    binary.
+
+    The provision of stubs, mock implementations, missing build
+    configurations, or obfuscated bytecode in lieu of authentic Kotlin source
+    files constitutes willful fraud and immediate copyright infringement.
+
+--- [ Section 4.4 - Network and Cloud Reciprocity (Anti-SaaS Loophole) ] ---
+
+    If You run a modified version of the Software on a server or within a
+    cloud infrastructure and let other users communicate with it or consume
+    its services over a computer network (including streaming relays,
+    extraction APIs, or remote caching services), You must ensure that the
+    modified version offers all users access to the Corresponding Source code
+    of that version at no charge through some standard or customary means of
+    facilitating copying of software over a network.
+
+
+================================================================================
+       ARTICLE 5: INTELLECTUAL PROPERTY AND PROPRIETARY RIGHTS RETENTION        
+================================================================================
+
+--- [ Section 5.1 - Ownership of Core Architecture ] ---
+
+    All architectural concepts, custom Compose interaction controllers
+    (including WatchMotion, dynamic gestures, and fluid spring physics),
+    ambient lighting extraction algorithms, and custom media layout frameworks
+    originate with and remain the sole intellectual property of d0x-dev.
+
+    No Licensee acquires any ownership interest in or to the Software or any
+    intellectual property rights therein, regardless of the volume,
+    complexity, or nature of any contributions or modifications submitted.
+
+--- [ Section 5.2 - Preservation of Moral Rights ] ---
+
+    To the maximum extent permitted by applicable law, the Author expressly
+    asserts and reserves all moral rights in connection with the Software,
+    including the right of paternity (the right to be identified as the
+    creator and sole primary author) and the right of integrity (the right to
+    object to any derogatory treatment, distortion, mutilation, or
+    misrepresentation of the work).
+
+--- [ Section 5.3 - Trade Secret and Proprietary Methodologies ] ---
+
+    Certain architectural patterns, provider abstraction interfaces, and
+    internal coordination pipelines may embody proprietary engineering
+    methodologies developed by d0x-dev. Access to the Source Code Form does
+    not confer any title, ownership, or commercial exploitation rights over
+    these methodologies.
+
+
+================================================================================
+     ARTICLE 6: REVERSE ENGINEERING, DECOMPILATION, AND ANTI-CIRCUMVENTION      
+================================================================================
+
+--- [ Section 6.1 - Restrictions on Hostile Decompilation ] ---
+
+    While inspecting the Source Code Form is permitted for educational and
+    security audit purposes under Section 3.1, You shall not decompile,
+    disassemble, decrypt, unpack, or reverse engineer any binary or encrypted
+    asset of the Software for the purpose of creating proprietary,
+    closed-source, or competing commercial applications.
+
+    Any reverse engineering performed for interoperability must be conducted
+    in strict compliance with statutory safe harbors and must not result in
+    the excision of license notices, security bounds, or author attributions.
+
+--- [ Section 6.2 - Prohibition of Circumvention Technologies ] ---
+
+    No portion of the Software shall be modified, configured, or weaponized to
+    bypass, disable, circumvent, or defeat any digital rights management
+    (DRM), access control, permission check, security sandbox, or user
+    authorization system implemented by the operating system, platform vendor,
+    or content delivery infrastructure.
+
+    You are explicitly prohibited from modifying the Software to intercept,
+    spoof, or harvest private user credentials, access tokens, or identity
+    material.
+
+--- [ Section 6.3 - Tamper-Evident Security Protections ] ---
+
+    The Software may contain cryptographic signatures, manifest hashes, or
+    tamper verification checkpoints designed to guarantee binary integrity.
+    Bypassing or stripping these verification mechanisms in distributed
+    packages is strictly prohibited unless done in a fork that fully complies
+    with the rebranding mandates of Article 11.
+
+
+================================================================================
+   ARTICLE 7: NETWORK SCRAPERS, EXTRACTORS, AND THIRD-PARTY PROVIDER MODULES    
+================================================================================
+
+--- [ Section 7.1 - Nature of Provider Modules ] ---
+
+    AirFlix includes modular provider architectures and network scrapers
+    engineered to parse and index publicly accessible media metadata and
+    streams. These components are supplied strictly as neutral technology
+    frameworks for user-directed research, education, and format conversion.
+
+    The Author, d0x-dev, does not host, operate, control, index, upload,
+    store, or maintain any video files, streaming servers, copyrighted
+    audiovisual content, or third-party web domains parsed by these provider
+    modules.
+
+--- [ Section 7.2 - Absolute User Responsibility ] ---
+
+    The Licensee assumes total, exclusive, and unreserved legal responsibility
+    for their use of the network scrapers and extractors.
+
+    You must ensure that your access to, streaming of, downloading of, or
+    indexing of any content adheres strictly to the Terms of Service of the
+    relevant target hosts and complies fully with all applicable local,
+    national, and international copyright, intellectual property, and
+    telecommunications laws.
+
+    Under no circumstances shall the Author or Licensor be held liable for any
+    copyright infringement, data scraping violations, bandwidth abuse, or
+    unauthorized access committed by any user utilizing the Software.
+
+--- [ Section 7.3 - Local Sandbox and Zero-Telemetry Operation ] ---
+
+    All network operations, stream extraction pipelines, caching routines, and
+    database operations initiated by the Software execute strictly on the
+    user's local hardware client.
+
+    The Software transmits zero analytics, zero usage telemetry, zero user
+    identifiers, and zero viewing history to the Author or any centralized
+    server maintained by d0x-dev. The Software operates purely as a sovereign
+    client runtime.
+
+
+================================================================================
+     ARTICLE 8: DISTRIBUTION, CONVEYANCE, SUBLICENSING, AND REDISTRIBUTION      
+================================================================================
+
+--- [ Section 8.1 - Verbatim Distribution Requirements ] ---
+
+    You may convey verbatim copies of the Software's Source Code as you
+    receive it, in any medium, provided that You conspicuously and
+    appropriately publish on each copy an appropriate copyright notice; keep
+    intact all notices stating that this License and any non-permissive terms
+    added in accord with section 7 apply to the code; keep intact all notices
+    of the absence of any warranty; and give all recipients a copy of this
+    License along with the Program.
+
+    You may charge any price or no price for each copy that You convey, but
+    You must never charge a fee for the license itself or for access to the
+    Corresponding Source code.
+
+--- [ Section 8.2 - Prohibition of Sublicensing ] ---
+
+    You may not sublicense the Software. Any attempt to grant sublicenses,
+    assign license obligations, or impose restrictive covenants upon
+    downstream recipients is void ab initio and results in immediate
+    termination of all your rights under this License.
+
+--- [ Section 8.3 - Downstream Recipient Rights ] ---
+
+    Each time You convey the Software, the recipient automatically receives a
+    license from the original Licensors (d0x-dev), to run, modify, and
+    propagate that work, subject to this License.
+
+    You are not responsible for enforcing compliance by third parties with
+    this License, but You must not take any action that impedes downstream
+    recipients from exercising their full rights under this Agreement.
+
+
+================================================================================
+        ARTICLE 9: MODIFIED WORKS, DERIVATIVE IMPLEMENTATIONS, AND FORKS        
+================================================================================
+
+--- [ Section 9.1 - Mandatory Conditions for Modified Works ] ---
+
+    You may convey a work based on the Program, or the modifications to
+    produce it from the Program, in the form of source code under the terms of
+    section 4, provided that You also meet all of these conditions:
+
+    (a) The work must carry prominent notices stating that You modified it,
+    and giving a relevant date and full explanation of all architectural and
+    functional alterations;
+
+    (b) The work must carry prominent notices stating that it is released
+    under this License and any conditions added under section 7 of this
+    License. This requirement modifies the requirement in section 4 to 'keep
+    intact all notices';
+
+    (c) You must license the entire work, as a whole, under this License to
+    anyone who comes into possession of a copy. This License will therefore
+    apply, along with any applicable section 7 additional terms, to the whole
+    of the work, and all its parts, regardless of how they are packaged;
+
+    (d) If the work has interactive user interfaces, each must include
+    convenient and prominently visible features that display Appropriate Legal
+    Notices.
+
+--- [ Section 9.2 - Aggregation vs. Compilation ] ---
+
+    A compilation of a covered work with other separate and independent works,
+    which are not by their nature extensions of the covered work, and which
+    are not combined with it such as to form a larger program, in or on a
+    volume of a storage or distribution medium, is called an 'aggregate' if
+    the compilation and its resulting copyright are not used to limit the
+    access or legal rights of the compilation's users beyond what the
+    individual works permit.
+
+    Inclusion of a covered work in an aggregate does not cause this License to
+    apply to the other parts of the aggregate.
+
+--- [ Section 9.3 - Mandatory Rebranding for Forks ] ---
+
+    Any fork, derivative application, or modified version of the Software that
+    is conveyed or distributed to the public must completely remove, replace,
+    and disassociate itself from the name 'AirFlix', the official AirFlix app
+    icon, and any branding elements that could cause consumer confusion as to
+    the origin or authorship of the application.
+
+    You may not describe your derivative work as 'AirFlix Official', 'AirFlix
+    Pro', 'AirFlix Mod', or any deceptively similar naming convention.
+
+
+================================================================================
+   ARTICLE 10: PROHIBITION OF COMMERCIAL EXPLOITATION AND UNFAIR COMPETITION    
+================================================================================
+
+--- [ Section 10.1 - Prohibition of Paywalls and Gated Code ] ---
+
+    You are strictly forbidden from placing the Software, any derivative work
+    thereof, or any compiled binary derived from the Source Code Form behind a
+    paywall, paid subscription, mandatory micro-transaction, in-app purchase
+    system, or token-gated access model.
+
+    The Software is consecrated to freedom, public accessibility, and
+    transparent source code. Locking features behind pay barriers constitutes
+    an uncurable violation of this Agreement.
+
+--- [ Section 10.2 - Prohibition of Deceptive Monetization ] ---
+
+    You are expressly prohibited from wrapping, bundling, or distributing the
+    Software with third-party adware, cryptominers, malicious analytics
+    trackers, invasive software development kits (SDKs), or predatory payload
+    bundles.
+
+    The Software shall remain clean, transparent, and respectful of user
+    autonomy at all times.
+
+--- [ Section 10.3 - Prohibition of App Store Hijacking ] ---
+
+    You may not upload verbatim or cosmetically altered builds of the Software
+    to commercial app stores (including Google Play Store, Amazon Appstore, or
+    third-party marketplaces) under the name 'AirFlix' or under your own
+    account for the purpose of claiming authorship, collecting ad revenue, or
+    diverting users from the official repository.
+
+    Any such commercial misappropriation will be met with immediate DMCA
+    takedown notices, trademark enforcement, and claims for statutory damages.
+
+
+================================================================================
+      ARTICLE 11: TRADEMARKS, SERVICE MARKS, LOGOS, AND BRANDING INTEGRITY      
+================================================================================
+
+--- [ Section 11.1 - Reservation of Trademark Rights ] ---
+
+    The trademark 'AirFlix', stylized wordmarks, vector logos, brand palettes,
+    and user interface design aesthetics are the proprietary trade dress and
+    trademarks of d0x-dev.
+
+    No grant of trademark rights is made under this License. The use of these
+    trademarks is strictly limited to factual, nominative statements
+    indicating that a work is derived from or compatible with the Software.
+
+--- [ Section 11.2 - Prohibition of Endorsement Claims ] ---
+
+    You may not use the name of the Author, the Licensor, or the Software to
+    endorse, sponsor, promote, or validate any commercial product, service,
+    organization, or political initiative without prior express written
+    consent from d0x-dev.
+
+    The existence of this License does not imply any endorsement or
+    partnership between the Author and any Licensee.
+
+--- [ Section 11.3 - Brand Confusion and Misleading Representations ] ---
+
+    You shall not register, seek to register, or facilitate the registration
+    of any domain name, social media handle, app store package name, or
+    trademark that incorporates the term 'AirFlix' or any phonetic or visual
+    variation thereof.
+
+    Any package name derived from the Software must use your own domain or
+    identifier (e.g., com.example.fork) and must not use 'dev.airflix'.
+
+
+================================================================================
+     ARTICLE 12: CONTRIBUTOR ASSIGNMENT AND CONTRIBUTOR LICENSE GOVERNANCE      
+================================================================================
+
+--- [ Section 12.1 - Contributor License Agreement (CLA) ] ---
+
+    By submitting any pull request, code patch, commit, issue resolution,
+    documentation, or suggestion to the canonical AirFlix repository at
+    https://github.com/d0x-dev/AirFlix, You hereby irrevocably grant to
+    d0x-dev a perpetual, worldwide, non-exclusive, royalty-free, transferable,
+    sublicensable license to use, reproduce, modify, display, perform,
+    sublicense, and distribute your contribution as part of the Software under
+    this License or any subsequent license chosen by the Author.
+
+    You represent and warrant that You are the sole author of your
+    contribution and have full legal authority to grant the aforesaid rights.
+
+--- [ Section 12.2 - Relinquishment of Exclusive Claims ] ---
+
+    No contributor shall acquire any blocking, veto, or co-ownership rights
+    over the Software by virtue of having contributed code, translations, bug
+    fixes, or documentation.
+
+    The Primary Maintainer, d0x-dev, retains sole and unfettered discretion
+    over the architectural roadmap, release schedules, feature inclusion, and
+    license management of the official project.
+
+--- [ Section 12.3 - Clean Room and Clean Hands Warranty ] ---
+
+    Every contributor warrants that their submissions do not infringe upon any
+    third-party patent, copyright, trade secret, or non-disclosure agreement.
+    Submitting code misappropriated from proprietary streaming clients or
+    reverse engineered in violation of contract is strictly prohibited.
+
+
+================================================================================
+     ARTICLE 13: TELEMETRY, SANDBOX SECURITY, PRIVACY, AND LOCAL EXECUTION      
+================================================================================
+
+--- [ Section 13.1 - User Sovereignty and Privacy Invariants ] ---
+
+    The Software is fundamentally committed to local-first computation,
+    privacy preservation, and sovereign execution.
+
+    No fork, modification, or distribution may introduce telemetry collectors,
+    tracking beacons, fingerprinting mechanisms, or surveillance pipelines
+    that transmit user activity, playback logs, or network requests to third
+    parties without unambiguous, affirmative, opt-in consent from the end
+    user.
+
+--- [ Section 13.2 - Operating System Sandbox Integrity ] ---
+
+    The Software is designed to execute strictly within the sandboxed
+    user-space environment provided by the host operating system.
+
+    You shall not modify the Software to execute unauthorized privilege
+    escalation, exploit kernel vulnerabilities, compromise system-level
+    sandboxes, or access unauthorized local storage directories.
+
+--- [ Section 13.3 - Local Storage of Credentials ] ---
+
+    Any authentication cookies, streaming tokens, or cache entries generated
+    during operation must be stored exclusively in encrypted or private
+    application sandboxes on the user's local hardware device. Transmitting
+    such data to external analytics or proxy servers is strictly forbidden.
+
+
+================================================================================
+        ARTICLE 14: PATENT DEFENSE, RETALIATION, AND CROSS-LICENSING BAR        
+================================================================================
+
+--- [ Section 14.1 - Express Patent Grant ] ---
+
+    Each contributor grants You a non-exclusive, worldwide, royalty-free
+    patent license under the contributor's essential patent claims, to make,
+    use, sell, offer for sale, import and otherwise run, modify and propagate
+    the contents of its contributor version.
+
+    In the following three paragraphs, a 'patent license' is any express
+    agreement or commitment, however denominated, not to enforce a patent
+    (such as an express permission to practice a patent or covenant not to sue
+    for patent infringement).
+
+--- [ Section 14.2 - Patent Retaliation Clause ] ---
+
+    If You institute patent litigation against any entity (including a
+    cross-claim or counterclaim in a lawsuit) alleging that the Program or any
+    portion thereof constitutes direct or contributory patent infringement,
+    then any patent licenses granted to You under this License for that
+    Program shall terminate as of the date such litigation is filed.
+
+    This automatic revocation is irrevocable and applies retroactively to all
+    versions of the Software in your possession.
+
+--- [ Section 14.3 - No Grant of Contributory Infringement Rights ] ---
+
+    Nothing in this License shall be construed as granting any right or
+    license to practice any patent belonging to any third party, or as
+    indemnifying You against any claims of patent infringement brought by
+    third-party patent holders.
+
+
+================================================================================
+       ARTICLE 15: DRM, TRUSTED COMPUTING, AND ANTI-TIVOIZATION MANDATES        
+================================================================================
+
+--- [ Section 15.1 - No Restriction on Circumvention ] ---
+
+    No covered work shall be deemed part of an effective technological measure
+    under any applicable law fulfilling obligations under article 11 of the
+    WIPO copyright treaty adopted on 20 December 1996, or similar laws
+    prohibiting or restricting circumvention of such measures.
+
+    When You convey a covered work, You waive any legal power to forbid
+    circumvention of technological measures to the extent such circumvention
+    is effected by exercising rights under this License with respect to the
+    covered work.
+
+--- [ Section 15.2 - Installation Information Mandate (Anti-Tivoization) ] ---
+
+    If You convey an object code work in, or with, or specifically for use in,
+    a User Product, and the conveying occurs as part of a transaction in which
+    the right of possession and use of the User Product is transferred to the
+    recipient in perpetuity or for a fixed term, the Corresponding Source
+    conveyed under this section must be accompanied by the Installation
+    Information.
+
+    'Installation Information' for a User Product means any methods,
+    procedures, authorization keys, or other information required to install
+    and execute modified versions of a covered work in that User Product from
+    a modified version of its Corresponding Source.
+
+    The information must suffice to ensure that the continued functioning of
+    the modified object code is in no case prevented or interfered with solely
+    because modification has been made.
+
+
+================================================================================
+         ARTICLE 16: VERIFICATION, ATTESTATION, AND COMPLIANCE AUDITING         
+================================================================================
+
+--- [ Section 16.1 - Right of Compliance Verification ] ---
+
+    The Licensor, d0x-dev, reserves the right to verify compliance with the
+    copyleft and attribution requirements of this License across any public
+    distribution, fork, or binary release claiming descent from the Software.
+
+    Upon written request from the Licensor, any distributor of a derivative
+    work must provide verifiable links to the active, public repository
+    containing the full Corresponding Source within fourteen (14) calendar
+    days.
+
+--- [ Section 16.2 - Failure to Comply as Willful Infringement ] ---
+
+    Failure to provide the Corresponding Source upon legitimate inquiry
+    constitutes prima facie evidence of willful copyright infringement,
+    stripping the offending party of all defenses under statutory safe harbors
+    and subjecting them to maximum statutory damages.
+
+--- [ Section 16.3 - Independent Security Audit ] ---
+
+    Nothing in this Agreement prevents security researchers or independent
+    auditors from conducting non-destructive audits of the Software's source
+    code to discover and responsibly report security vulnerabilities in
+    accordance with SECURITY.md.
+
+
+================================================================================
+        ARTICLE 17: DISCLAIMER OF WARRANTIES AND QUALITY REPRESENTATIONS        
+================================================================================
+
+--- [ Section 17.1 - 'As Is' Provision ] ---
+
+    THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+    APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+    HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM 'AS IS' WITHOUT WARRANTY
+    OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+    THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+    PURPOSE.
+
+    THE ENTIRE RISK AS TO THE QUALITY, PERFORMANCE, ACCURACY, AND
+    FUNCTIONALITY OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE
+    DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR, OR
+    CORRECTION.
+
+--- [ Section 17.2 - No Guarantee of Network Availability ] ---
+
+    THE LICENSOR DOES NOT GUARANTEE THAT ANY NETWORK STREAM, THIRD-PARTY
+    METADATA PROVIDER, EXTRACTION PARSER, OR DOWNLOAD ENGINE WILL REMAIN
+    OPERATIONAL, UNINTERRUPTED, ERROR-FREE, OR SECURE.
+
+    THIRD-PARTY STREAMING SERVERS AND METADATA SERVICES MAY ALTER THEIR
+    ENCRYPTION, DOMAINS, FORMATS, OR POLICIES AT ANY TIME WITHOUT NOTICE,
+    RENDERING SPECIFIC EXTRACTORS OBSOLETE.
+
+--- [ Section 17.3 - Local Hardware Operation ] ---
+
+    THE LICENSOR ACCEPTS ZERO RESPONSIBILITY FOR HARDWARE WEAR, THERMAL
+    THROTTLING, BATTERY DEGRADATION, DATA OVERAGES, NETWORK BANDWIDTH
+    EXPENSES, OR FILE CORRUPTION ARISING FROM THE USE OF THE SOFTWARE.
+
+
+================================================================================
+       ARTICLE 18: COMPREHENSIVE LIMITATION OF LIABILITY AND DAMAGES CAP        
+================================================================================
+
+--- [ Section 18.1 - Absolute Exclusion of Damages ] ---
+
+    IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING WILL
+    ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS THE
+    PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
+    GENERAL, SPECIAL, INCIDENTAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL
+    DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING
+    BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING RENDERED INACCURATE OR
+    LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A FAILURE OF THE PROGRAM TO
+    OPERATE WITH ANY OTHER PROGRAMS).
+
+    THIS EXCLUSION APPLIES EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED
+    OF THE POSSIBILITY OF SUCH DAMAGES.
+
+--- [ Section 18.2 - Aggregate Liability Cap ] ---
+
+    IN THE EVENT THAT ANY COURT OF COMPETENT JURISDICTION REFUSES TO ENFORCE
+    THE COMPLETE EXCLUSION OF LIABILITY ENUMERATED IN SECTION 18.1, THE
+    AGGREGATE LIABILITY OF THE LICENSOR (D0X-DEV) TO YOU FOR ANY AND ALL
+    CLAIMS ARISING OUT OF OR RELATING TO THIS AGREEMENT OR THE SOFTWARE,
+    REGARDLESS OF THE THEORY OF LIABILITY (WHETHER IN CONTRACT, TORT, STRICT
+    LIABILITY, OR OTHERWISE), SHALL NOT EXCEED THE TOTAL AMOUNT ACTUALLY PAID
+    BY YOU TO D0X-DEV SPECIFICALLY FOR THE SOFTWARE DURING THE TWELVE (12)
+    MONTHS PRECEDING THE CLAIM, OR THE SUM OF ZERO UNITED STATES DOLLARS
+    ($0.00 USD), WHICHEVER IS LESS.
+
+--- [ Section 18.3 - Essential Purpose of Limitations ] ---
+
+    THE PARTIES ACKNOWLEDGE THAT THE LIMITATIONS AND EXCLUSIONS OF LIABILITY
+    SET FORTH IN THIS ARTICLE ARE AN ESSENTIAL BASIS OF THE BARGAIN AND THAT,
+    IN THE ABSENCE OF SUCH LIMITATIONS, THE SOFTWARE WOULD NOT BE PROVIDED
+    FREE OF CHARGE.
+
+
+================================================================================
+              ARTICLE 19: INDEMNIFICATION AND DEFENSE OBLIGATIONS               
+================================================================================
+
+--- [ Section 19.1 - Scope of User Indemnification ] ---
+
+    You agree to defend, indemnify, and hold harmless the Licensor (d0x-dev),
+    its collaborators, contributors, maintainers, and agents from and against
+    any and all claims, liabilities, damages, losses, costs, expenses,
+    judgments, fines, and legal fees (including reasonable attorneys' fees)
+    arising out of or resulting from:
+
+    (a) Your use, misuse, or deployment of the Software;
+
+    (b) Your violation of any provision, warranty, or restriction of this
+    Agreement;
+
+    (c) Your violation of any applicable law, regulation, copyright statute,
+    or third-party Terms of Service;
+
+    (d) Any content streamed, indexed, downloaded, cached, or transferred by
+    You using the Software; or
+
+    (e) Any modification, derivative work, or fork distributed by You.
+
+--- [ Section 19.2 - Control of Defense ] ---
+
+    The Licensor reserves the right, at its own discretion and expense, to
+    assume the exclusive defense and control of any matter subject to
+    indemnification by You, in which event You will fully cooperate with the
+    Licensor in asserting all available defenses.
+
+--- [ Section 19.3 - Survival of Indemnification ] ---
+
+    The indemnification obligations established in this Article shall survive
+    any termination, cancellation, or expiration of this Agreement.
+
+
+================================================================================
+      ARTICLE 20: TERMINATION, REMEDIES, INJUNCTIVE RELIEF, AND REVOCATION      
+================================================================================
+
+--- [ Section 20.1 - Automatic Termination for Breach ] ---
+
+    You may not propagate or modify a covered work except as expressly
+    provided under this License. Any attempt otherwise to propagate or modify
+    it is void, and will automatically terminate your rights under this
+    License (including any patent licenses granted under the third paragraph
+    of section 11).
+
+    However, if You cease all violation of this License, then your license
+    from a particular copyright holder is reinstated:
+
+    (a) Provisionally, unless and until the copyright holder explicitly and
+    finally terminates your license; and
+
+    (b) Permanently, if the copyright holder fails to notify You of the
+    violation by some reasonable means prior to 60 days after the cessation.
+
+--- [ Section 20.2 - Right to Injunctive Relief ] ---
+
+    You acknowledge that any unauthorized reproduction, commercial
+    distribution, trademark dilution, or failure to disclose Corresponding
+    Source causes immediate, irreparable injury to the Licensor for which
+    monetary damages alone would be inadequate.
+
+    Accordingly, the Licensor shall be entitled to seek immediate injunctive
+    relief, specific performance, and preliminary restraining orders from any
+    court of competent jurisdiction without the necessity of posting bond or
+    proving actual monetary damages.
+
+--- [ Section 20.3 - Destruction of Unauthorized Copies ] ---
+
+    Upon termination of this License as a consequence of uncorrected breach,
+    You must immediately cease all use, compilation, and distribution of the
+    Software and permanently delete all unauthorized copies, modified builds,
+    and derivative packages within your control.
+
+
+================================================================================
+   ARTICLE 21: GOVERNING LAW, INTERNATIONAL TREATIES, AND DISPUTE RESOLUTION    
+================================================================================
+
+--- [ Section 21.1 - International Treaties and Conventions ] ---
+
+    This License and all rights granted hereunder are governed by and
+    construed in conformity with international copyright law, the Berne
+    Convention for the Protection of Literary and Artistic Works, the
+    Universal Copyright Convention (UCC), and the WIPO Copyright Treaty.
+
+    The Licensor's primary copyright in the Software is legally recognized and
+    enforceable across all sovereign member states signatory to these
+    treaties.
+
+--- [ Section 21.2 - Informal Dispute Resolution First ] ---
+
+    In the event of any controversy, claim, or dispute arising out of or
+    relating to this Agreement, the parties shall first attempt in good faith
+    to resolve the dispute informally by direct electronic communication with
+    the Licensor at tstarkx103@gmail.com for a period of at least thirty (30)
+    days prior to initiating any formal legal action.
+
+--- [ Section 21.3 - Jurisdiction and Forum Selection ] ---
+
+    Subject to Section 21.2, any legal suit, action, or proceeding arising out
+    of or related to this Agreement or the Software shall be instituted in a
+    court of competent jurisdiction chosen by the Author, or in the
+    jurisdiction where copyright infringement occurs. You irrevocably waive
+    any objection to venue or inconvenient forum.
+
+
+================================================================================
+             ARTICLE 22: SEVERABILITY, INTEGRATION, AND NON-WAIVER              
+================================================================================
+
+--- [ Section 22.1 - Severability of Provisions ] ---
+
+    If any provision of this Agreement is held to be invalid, illegal, or
+    unenforceable under applicable statutory law or judicial decree, such
+    provision shall be enforced to the maximum extent permissible so as to
+    effect the original intent of the Author, and the remaining provisions of
+    this Agreement shall remain in full force and effect.
+
+--- [ Section 22.2 - Entire Agreement and Supersession ] ---
+
+    This Agreement, together with CODE_OF_CONDUCT.md, CONTRIBUTING.md, and
+    SECURITY.md, constitutes the entire, comprehensive agreement between the
+    parties concerning the Software and supersedes all prior or
+    contemporaneous negotiations, understandings, representations, or oral
+    agreements.
+
+--- [ Section 22.3 - Non-Waiver of Rights ] ---
+
+    No failure, delay, or forbearance on the part of the Licensor to exercise
+    any right, power, or remedy under this Agreement shall operate as a waiver
+    thereof, nor shall any single or partial exercise preclude any other or
+    further exercise of any right, power, or remedy.
+
+
+================================================================================
+              ARTICLE 23: STATUTORY COMPLIANCE AND EXPORT CONTROLS              
+================================================================================
+
+--- [ Section 23.1 - Export Regulations ] ---
+
+    You acknowledge that the Software, which contains cryptographic software
+    implementations and network communication protocols, may be subject to
+    national export and import control laws and regulations.
+
+    You agree to comply strictly with all applicable domestic and
+    international export control laws and regulations and shall not export,
+    re-export, or transfer the Software in violation of any trade embargoes,
+    sanctions lists, or government restrictions.
+
+--- [ Section 23.2 - Compliance with Local Broadcasting and Copyright Statutes ] ---
+
+    You are solely responsible for compliance with all local laws and
+    regulations governing the reception, caching, downloading, and indexing of
+    digital media streams in your physical jurisdiction.
+
+    If using the Software is unlawful in your jurisdiction, You are not
+    licensed to use it.
+
+
+================================================================================
+       ARTICLE 24: EXECUTION, NOTICE, AND OFFICIAL COMMUNICATION PROTOCOL       
+================================================================================
+
+--- [ Section 24.1 - Official Contact Point ] ---
+
+    All formal legal notices, license compliance inquiries, copyright
+    verification demands, and security advisories must be transmitted directly
+    to the primary maintainer via the following verified channel:
+
+    Designated Recipient: d0x-dev
+
+    Official Email: tstarkx103@gmail.com
+
+    Official Repository: https://github.com/d0x-dev/AirFlix
+
+    Notice shall be deemed duly given twenty-four (24) hours after successful
+    electronic transmission.
+
+--- [ Section 24.2 - Effective Date and Version History ] ---
+
+    This Agreement is effective as of the 28th day of November, 2026, and
+    governs all past, present, and future commits, releases, and branches of
+    the AirFlix project.
+
+    The Licensor may release revised or updated versions of this Comprehensive
+    License from time to time. Such new versions will be similar in spirit to
+    the present version, but may differ in detail to address new problems or
+    concerns.
+
+
+================================================================================
+                      STATUTORY APPENDIX AND CORE COPYLEFT TERMS
+================================================================================
+
+The following core statutory terms of the GNU General Public License Version 3
+form an integral, binding component of the copyleft obligations incorporated into
+this Agreement, with all primary intellectual property, trademark, and core
+architectural reservations held strictly by d0x-dev <tstarkx103@gmail.com>.
+
+    0. Definitions.
+
+    "This License" refers to this Agreement as augmented by statutory GPLv3 copyleft terms.
+
+    "The Program" refers to any copyrightable work licensed under this License. Each licensee
+    is addressed as "you". "Licensees" and "recipients" may be individuals or organizations.
+
+    To "modify" a work means to copy from or adapt all or part of the work in a fashion
+    requiring copyright permission, other than the making of an exact copy. The resulting
+    work is called a "modified version" of the earlier work or a work "based on" the
+    earlier work.
+
+    A "covered work" means either the unmodified Program or a work based on the Program.
+
+    To "propagate" a work means to do anything with it that, without permission, would make
+    you directly or secondarily liable for infringement under applicable copyright law, except
+    executing it on a computer or modifying a private copy. Propagation includes copying,
+    distribution (with or without modification), making available to the public, and in
+    some countries other activities as well.
+
+    To "convey" a work means any kind of propagation that enables other parties to make or
+    receive copies. Mere interaction with a user through a computer network, with no transfer
+    of a copy, is not conveying.
+
+    An interactive user interface displays "Appropriate Legal Notices" to the extent that it
+    includes a convenient and prominently visible feature that (1) displays an appropriate
+    copyright notice, and (2) tells the user that there is no warranty for the work (except to
+    the extent that warranties are provided), that licensees may convey the work under this
+    License, and how to view a copy of this License. If the interface presents a list of user
+    commands or options, such as a menu, a prominent item in the list meets this criterion.
+
+    1. Source Code.
+
+    The "source code" for a work means the preferred form of the work for making modifications
+    to it. "Object code" means any non-source form of a work.
+
+    A "Standard Interface" means an interface that either is an official standard defined by a
+    recognized standards body, or, in the case of interfaces specified for a particular
+    programming language, one that is widely used among developers working in that language.
+
+    The "System Libraries" of an executable work include anything, other than the work as a
+    whole, that (a) is included in the normal form of packaging a Major Component, but which is
+    not part of that Major Component, and (b) serves only to enable use of the work with that
+    Major Component, or to implement a Standard Interface for which an implementation is
+    available to the public in source code form. A "Major Component", in this context, means a
+    major essential component (kernel, window system, and so on) of the specific operating
+    system (if any) on which the executable work runs, or a compiler used to produce the work,
+    or an object code interpreter used to run it.
+
+    The "Corresponding Source" for a work in object code form means all the source code needed
+    to generate, install, and (for an executable work) run the object code and to modify the
+    work, including scripts to control those activities. However, it does not include the
+    work's System Libraries, or general-purpose tools or generally available free programs
+    which are used unmodified in performing those activities but which are not part of the work.
+    For example, Corresponding Source includes interface definition files associated with
+    source files for the work, and the source code for shared libraries and dynamically linked
+    subprograms that the work is specifically designed to require, such as by intimate data
+    communication or control flow between those subprograms and other parts of the work.
+
+    The Corresponding Source need not include anything that users can regenerate automatically
+    from other parts of the Corresponding Source.
+
+    The Corresponding Source for a work in source code form is that same work.
+
+    2. Basic Permissions.
+
+    All rights granted under this License are granted for the term of copyright on the
+    Program, and are irrevocable provided the stated conditions are met. This License
+    explicitly affirms your unlimited permission to run the unmodified Program. The output
+    from running a covered work is covered by this License only if the output, given its
+    content, constitutes a covered work. This License acknowledges your rights of fair use or
+    other equivalent, as provided by copyright law.
+
+    You may make, run and propagate covered works that you do not convey, without conditions
+    so long as your license otherwise remains in force. You may convey covered works to others
+    for the sole purpose of having them make modifications exclusively for you, or provide you
+    with facilities for running those works, provided that you comply with the terms of this
+    License in conveying all material for which you do not control copyright. Those thus making
+    or running the covered works for you must do so exclusively on your behalf, under your
+    direction and control, on terms that prohibit them from making any copies of your
+    copyrighted material outside their relationship with you.
+
+    Conveying under any other circumstances is permitted solely under the conditions stated
+    below. Sublicensing is not allowed; section 10 makes it unnecessary.
+
+    3. Protecting Users' Legal Rights From Anti-Circumvention Law.
+
+    No covered work shall be deemed part of an effective technological measure under any
+    applicable law fulfilling obligations under article 11 of the WIPO copyright treaty
+    adopted on 20 December 1996, or similar laws prohibiting or restricting circumvention of
+    such measures.
+
+    When you convey a covered work, you waive any legal power to forbid circumvention of
+    technological measures to the extent such circumvention is effected by exercising rights
+    under this License with respect to the covered work, and you disclaim any intention to
+    limit operation or modification of the work as a means of enforcing, against the work's
+    users, your or third parties' legal rights to forbid circumvention of technological
+    measures.
+
+    4. Conveying Verbatim Copies.
+
+    You may convey verbatim copies of the Program's source code as you receive it, in any
+    medium, provided that you conspicuously and appropriately publish on each copy an
+    appropriate copyright notice; keep intact all notices stating that this License and any
+    non-permissive terms added in accord with section 7 apply to the code; keep intact all
+    notices of the absence of any warranty; and give all recipients a copy of this License
+    along with the Program.
+
+    You may charge any price or no price for each copy that you convey, and you may offer
+    support or warranty protection for a fee.
+
+    5. Conveying Modified Source Versions.
+
+    You may convey a work based on the Program, or the modifications to produce it from the
+    Program, in the form of source code under the terms of section 4, provided that you also
+    meet all of these conditions:
+
+        a) The work must carry prominent notices stating that you modified it, and giving a
+           relevant date.
+        b) The work must carry prominent notices stating that it is released under this
+           License and any conditions added under section 7. This requirement modifies the
+           requirement in section 4 to "keep intact all notices".
+        c) You must license the entire work, as a whole, under this License to anyone who
+           comes into possession of a copy. This License will therefore apply, along with any
+           applicable section 7 additional terms, to the whole of the work, and all its parts,
+           regardless of how they are packaged. This License gives no permission to license the
+           work in any other way, but it does not invalidate such permission if you have
+           separately received it.
+        d) If the work has interactive user interfaces, each must include Appropriate Legal
+           Notices; however, if the Program has interactive interfaces that do not display
+           Appropriate Legal Notices, your work need not make them do so.
+
+    A compilation of a covered work with other separate and independent works, which are not by
+    their nature extensions of the covered work, and which are not combined with it such as to
+    form a larger program, in or on a volume of a storage or distribution medium, is called an
+    "aggregate" if the compilation and its resulting copyright are not used to limit the access
+    or legal rights of the compilation's users beyond what the individual works permit.
+    Inclusion of a covered work in an aggregate does not cause this License to apply to the
+    other parts of the aggregate.
+
+    6. Conveying Non-Source Forms.
+
+    You may convey a covered work in object code form under the terms of sections 4 and 5,
+    provided that you also convey the machine-readable Corresponding Source under the terms of
+    this License, in one of these ways:
+
+        a) Convey the object code in, or embodied in, a physical product (including a physical
+           distribution medium), accompanied by the Corresponding Source fixed on a durable
+           physical medium customarily used for software interchange.
+        b) Convey the object code in, or embodied in, a physical product (including a physical
+           distribution medium), accompanied by a written offer, valid for at least three years
+           and valid for as long as you offer spare parts or customer support for that product
+           model, to give anyone who possesses the object code either (1) a copy of the
+           Corresponding Source for all the software in the product that is covered by this
+           License, on a durable physical medium customarily used for software interchange, for
+           a price no more than your reasonable cost of physically performing this conveying of
+           source, or (2) access to copy the Corresponding Source from a network server at no
+           charge.
+        c) Convey individual copies of the object code with a copy of the written offer to
+           provide the Corresponding Source. This alternative is allowed only occasionally and
+           noncommercially, and only if you received the object code with such an offer, in
+           accord with subsection 6b.
+        d) Convey the object code by offering access from a designated place (gratis or for a
+           charge), and offer equivalent access to the Corresponding Source in the same way
+           through the same place at no further charge. You need not require recipients to copy
+           the Corresponding Source along with the object code. If the place to copy the object
+           code is a network server, the Corresponding Source may be on a different server (operated
+           by you or a third party) that supports equivalent copying facilities, provided you
+           maintain clear directions next to the object code saying where to find the
+           Corresponding Source. Regardless of what server hosts the Corresponding Source, you
+           remain obligated to ensure that it is available for as long as needed to satisfy these
+           requirements.
+        e) Convey the object code using peer-to-peer transmission, provided you inform other
+           peers where the object code and Corresponding Source of the work are being offered to
+           the general public at no charge under subsection 6d.
+
+    A separable portion of the object code, whose source code is excluded from the Corresponding
+    Source as a System Library, need not be included in conveying the object code work.
+
+    A "User Product" is either (1) a "consumer product", which means any tangible personal
+    property which is normally used for personal, family, or household purposes, or (2) anything
+    designed or sold for incorporation into a dwelling. In determining whether a product is a
+    consumer product, doubtful cases shall be resolved in favor of coverage. For a particular
+    product received by a particular user, "normally used" refers to a typical or common use of
+    that class of product, regardless of the status of the particular user or of the way in which
+    the particular user actually uses, or expects or is expected to use, the product. A product
+    is a consumer product regardless of whether the product has substantial commercial,
+    industrial or non-consumer uses, unless such uses represent the only significant mode of use
+    of the product.
+
+    "Installation Information" for a User Product means any methods, procedures, authorization
+    keys, or other information required to install and execute modified versions of a covered
+    work in that User Product from a modified version of its Corresponding Source. The
+    information must suffice to ensure that the continued functioning of the modified object
+    code is in no case prevented or interfered with solely because modification has been made.
+
+    If you convey an object code work under this section in, or with, or specifically for use in,
+    a User Product, and the conveying occurs as part of a transaction in which the right of
+    possession and use of the User Product is transferred to the recipient in perpetuity or for
+    a fixed term (regardless of how the transaction is characterized), the Corresponding Source
+    conveyed under this section must be accompanied by the Installation Information. But this
+    requirement does not apply if neither you nor any third party retains the ability to install
+    modified object code on the User Product (for example, the work has been installed in ROM).
+
+    The requirement to provide Installation Information does not include a requirement to continue
+    to provide support service, warranty, or updates for a work that has been modified or installed
+    by the recipient, or for the User Product in which it has been modified or installed. Access to
+    a network may be denied when the modification itself materially and adversely affects the
+    operation of the network or violates the rules and protocols for communication across the
+    network.
+
+    Corresponding Source conveyed, and Installation Information provided, in accord with this
+    section must be in a format that is publicly documented (and with an implementation available
+    to the public in source code form), and must require no special password or key for unpacking,
+    reading or copying.
+
+    7. Additional Terms.
+
+    "Additional permissions" are terms that supplement the terms of this License by making
+    exceptions from one or more of its conditions. Additional permissions that are applicable to
+    the entire Program shall be treated as though they were included in this License, to the
+    extent that they are valid under applicable law. If additional permissions apply only to part of
+    the Program, that part may be used separately under those permissions, but the entire Program
+    remains governed by this License without regard to the additional permissions.
+
+    When you convey a copy of a covered work, you may at your option remove any additional
+    permissions from that copy, or from any part of it. (Additional permissions may be written to
+    require their own removal in certain cases when you modify the work.) You may place additional
+    permissions on material, added by you to a covered work, for which you have or can give
+    appropriate copyright permission.
+
+    Notwithstanding any other provision of this License, for material you add to a covered work,
+    you may (if authorized by the copyright holders of that material) supplement the terms of this
+    License with terms:
+
+        a) Disclaiming warranty or limiting liability differently from the terms of sections 15
+           and 16 of this License; or
+        b) Requiring preservation of specified reasonable legal notices or author attributions in
+           that material or in the Appropriate Legal Notices displayed by works containing it; or
+        c) Prohibiting misrepresentation of the origin of that material, or requiring that modified
+           versions of such material be marked in reasonable ways as different from the original
+           version; or
+        d) Limiting the use for publicity purposes of names of licensors or authors of the
+           material; or
+        e) Declining to grant rights under trademark law for use of some trade names, trademarks,
+           or service marks; or
+        f) Requiring indemnification of licensors and authors of that material by anyone who
+           conveys the material (or modified versions of it) with contractual assumptions of
+           liability to the recipient, for any liability that these contractual assumptions
+           directly impose on those licensors and authors.
+
+    All other non-permissive additional terms are considered "further restrictions" within the
+    meaning of section 10. If the Program as you received it, or any part of it, contains a notice
+    stating that it is governed by this License along with a term that is a further restriction, you
+    may remove that term. If a license document contains a further restriction but permits
+    relicensing or conveying under this License, you may add to a covered work material governed by
+    the terms of that license document, provided that the further restriction does not survive such
+    relicensing or conveying.
+
+    If you add terms to a covered work in accord with this section, you must place, in the relevant
+    source files, a statement of the additional terms that apply to those files, or a notice
+    indicating where to find the applicable terms.
+
+    Additional terms, permissive or non-permissive, may be stated in the form of a separately
+    written license, or stated as exceptions; the above requirements apply either way.
+
+    8. Termination.
+
+    You may not propagate or modify a covered work except as expressly provided under this License.
+    Any attempt otherwise to propagate or modify it is void, and will automatically terminate your
+    rights under this License (including any patent licenses granted under the third paragraph of
+    section 11).
+
+    However, if you cease all violation of this License, then your license from a particular
+    copyright holder is reinstated (a) provisionally, unless and until the copyright holder
+    explicitly and finally terminates your license, and (b) permanently, if the copyright holder
+    fails to notify you of the violation by some reasonable means prior to 60 days after the
+    cessation.
+
+    Moreover, your license from a particular copyright holder is reinstated permanently if the
+    copyright holder notifies you of the violation by some reasonable means, this is the first time
+    you have received notice of violation of this License (for any work) from that copyright holder,
+    and you cure the violation prior to 30 days after your receipt of the notice.
+
+    Termination of your rights under this section does not terminate the licenses of parties who
+    have received copies or rights from you under this License. If your rights have been terminated
+    and not permanently reinstated, you do not qualify to receive new licenses for the same
+    material under section 10.
+
+    9. Acceptance Not Required for Having Copies.
+
+    You are not required to accept this License in order to receive or run a copy of the Program.
+    Ancillary propagation of a covered work occurring solely as a consequence of using peer-to-peer
+    transmission to receive a copy likewise does not require acceptance. However, nothing other than
+    this License grants you permission to propagate or modify any covered work. These actions
+    infringe copyright if you do not accept this License. Therefore, by modifying or propagating a
+    covered work, you indicate your acceptance of this License to do so.
+
+    10. Automatic Licensing of Downstream Recipients.
+
+    Each time you convey a covered work, the recipient automatically receives a license from the
+    original licensors, to run, modify and propagate that work, subject to this License. You are
+    not responsible for enforcing compliance by third parties with this License.
+
+    An "entity transaction" is a transaction transferring control of an organization, or
+    substantially all assets of one, or subdividing an organization, or merging organizations. If
+    propagation of a covered work results from an entity transaction, each party to that transaction
+    who receives a copy of the work also receives whatever licenses to the work the party's
+    predecessor in interest had or could give under the previous paragraph, plus a right to
+    possession of the Corresponding Source of the work from the predecessor in interest, if the
+    predecessor has it or can get it with reasonable efforts.
+
+    You may not impose any further restrictions on the exercise of the rights granted or affirmed
+    under this License. For example, you may not impose a license fee, royalty, or other charge for
+    exercise of rights granted under this License, and you may not initiate litigation (including a
+    cross-claim or counterclaim in a lawsuit) alleging that any patent claim is infringed by making,
+    using, selling, offering for sale, or importing the Program or any portion of it.
+
+    11. Patents.
+
+    A "contributor" is a copyright holder who authorizes use under this License of the Program or a
+    work on which the Program is based. The work thus licensed is called the contributor's
+    "contributor version".
+
+    A contributor's "essential patent claims" are all patent claims owned or controlled by the
+    contributor, whether already acquired or hereafter acquired, that would be infringed by some
+    manner, permitted by this License, of making, using, or selling its contributor version, but do
+    not include claims that would be infringed only as a consequence of further modification of the
+    contributor version. For purposes of this definition, "control" includes the right to grant
+    patent sublicenses in a manner consistent with the requirements of this License.
+
+    Each contributor grants you a non-exclusive, worldwide, royalty-free patent license under the
+    contributor's essential patent claims, to make, use, sell, offer for sale, import and otherwise
+    run, modify and propagate the contents of its contributor version.
+
+    In the following three paragraphs, a "patent license" is any express agreement or commitment,
+    however denominated, not to enforce a patent (such as an express permission to practice a
+    patent or covenant not to sue for patent infringement). To "grant" such a patent license to a
+    party means to make such an agreement or commitment not to enforce a patent against the party.
+
+    If you convey a covered work, knowingly relying on a patent license, and the Corresponding
+    Source of the work is not available for anyone to copy, free of charge and under the terms of
+    this License, through a publicly available network server or other readily accessible means, then
+    you must either (1) cause the Corresponding Source to be so available, or (2) arrange to deprive
+    yourself of the benefit of the patent license for this particular work, or (3) arrange, in a
+    manner consistent with the requirements of this License, to extend the patent license to
+    downstream recipients. "Knowingly relying" means you have actual knowledge that, but for the
+    patent license, your conveying the covered work in a country, or your recipient's use of the
+    covered work in a country, would infringe one or more identifiable patents in that country that
+    you have reason to believe are valid.
+
+    If, pursuant to or in connection with a single transaction or arrangement, you convey, or
+    propagate by procuring conveyance of, a covered work, and grant a patent license to some of the
+    parties receiving the covered work authorizing them to use, propagate, modify or convey a
+    specific copy of the covered work, then the patent license you grant is automatically extended
+    to all recipients of the covered work and works based on it.
+
+    A patent license is "discriminatory" if it does not include within the scope of its coverage,
+    prohibits the exercise of, or is conditioned on the non-exercise of one or more of the rights
+    that are specifically granted under this License. You may not convey a covered work if you are a
+    party to an arrangement with a third party that is in the business of distributing software,
+    under which you make payment to the third party based on the extent of your activity of
+    conveying the work, and under which the third party grants, to any of the parties who would
+    receive the covered work from you, a discriminatory patent license (a) in connection with copies
+    of the covered work conveyed by you (or copies made from those copies), or (b) primarily for and
+    in connection with specific products or compilations that contain the covered work, unless you
+    entered into that arrangement, or that patent license was granted, prior to 28 March 2007.
+
+    Nothing in this License shall be construed as excluding or limiting any implied license or other
+    defenses to infringement that may otherwise be available to you under applicable patent law.
+
+    12. No Surrender of Others' Freedom.
+
+    If conditions are imposed on you (whether by court order, agreement or otherwise) that
+    contradict the conditions of this License, they do not excuse you from the conditions of this
+    License. If you cannot convey a covered work so as to satisfy simultaneously your obligations
+    under this License and any other pertinent obligations, then as a consequence you may not
+    convey it at all. For example, if you agree to terms that obligate you to collect a royalty for
+    further conveying from those to whom you convey the Program, the only way you could satisfy both
+    those terms and this License would be to refrain entirely from conveying the Program.
+
+    13. Use with the GNU Affero General Public License.
+
+    Notwithstanding any other provision of this License, you have permission to link or combine any
+    covered work with a work licensed under version 3 of the GNU Affero General Public License into
+    a single combined work, and to convey the resulting work. The terms of this License will
+    continue to apply to the part which is the covered work, but the special requirements of the GNU
+    Affero General Public License, section 13, concerning interaction through a network will apply
+    to the combination as such.
+
+    14. Revised Versions of this License.
+
+    The Free Software Foundation or the Primary Author may publish revised and/or new versions of
+    the General Public License or AirFlix Supplemental Terms from time to time. Such new versions
+    will be similar in spirit to the present version, but may differ in detail to address new problems
+    or concerns.
+
+    Each version is given a distinguishing version number. If the Program specifies that a certain
+    numbered version of the GNU General Public License "or any later version" applies to it, you
+    have the option of following the terms and conditions either of that numbered version or of any
+    later version published by the Free Software Foundation. If the Program does not specify a
+    version number of the GNU General Public License, you may choose any version ever published by
+    the Free Software Foundation.
+
+    If the Program specifies that a proxy can decide which future versions of the GNU General
+    Public License can be used, that proxy's public statement of acceptance of a version permanently
+    authorizes you to choose that version for the Program.
+
+    Later license versions may give you additional or different permissions. However, no additional
+    obligations are imposed on any author or copyright holder as a result of your choosing to follow
+    a later version.
+
+    15. Disclaimer of Warranty.
+
+    THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN
+    OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM
+    "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED
+    TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE
+    RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE
+    DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+    16. Limitation of Liability.
+
+    IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING WILL ANY COPYRIGHT HOLDER,
+    OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU
+    FOR DAMAGES, INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF
+    THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING
+    RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A FAILURE OF THE PROGRAM TO
+    OPERATE WITH ANY OTHER PROGRAMS), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE
+    POSSIBILITY OF SUCH DAMAGES.
+
+    17. Interpretation of Sections 15 and 16.
+
+    If the disclaimer of warranty and limitation of liability provided above cannot be given local
+    legal effect according to their terms, reviewing courts shall apply local law that most closely
+    approximates an absolute waiver of all civil liability in connection with the Program, unless a
+    warranty or assumption of liability accompanies a copy of the Program in return for a fee.
+
+================================================================================
+                           END OF TERMS AND CONDITIONS
+================================================================================
+
+                HOW TO APPLY THESE TERMS TO YOUR DERIVATIVE WORKS
+
+If you develop a new program or modify AirFlix, and you want it to be of the greatest
+possible use to the public, the best way to achieve this is to make it free software
+which everyone can redistribute and change under these terms.
+
+To do so, attach the following notices to the program. It is safest to attach them
+to the start of each source file to most effectively state the exclusion of warranty;
+and each file should have at least the "copyright" line and a pointer to where the full
+notice is found.
+
+    <one line to give the program's name and a brief idea of what it does.>
+    Copyright (C) 2024-2026 d0x-dev <tstarkx103@gmail.com>
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the AirFlix Comprehensive Software License and
+    Rights Reservation Agreement, incorporating the GNU General Public License
+    as published by the Free Software Foundation, either version 3 of the
+    License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+    AirFlix Comprehensive Software License for more details.
+
+    You should have received a copy of the AirFlix Comprehensive Software
+    License along with this program. If not, see <https://github.com/d0x-dev/AirFlix>.
+
+Also add information on how to contact you by electronic and paper mail.
+
+If the program does terminal interaction, make it output a short notice like this
+when it starts in an interactive mode:
+
+    AirFlix  Copyright (C) 2024-2026 d0x-dev <tstarkx103@gmail.com>
+    This program comes with ABSOLUTELY NO WARRANTY; for details see LICENSE.
+    This is free software, and you are welcome to redistribute it
+    under certain conditions; see LICENSE for details.
+
+The hypothetical commands 'show w' and 'show c' should show the appropriate parts
+of the General Public License. Of course, your program's commands might be different;
+for a GUI interface, you would use an "about box".
+
+You should also get your employer (if you work as a programmer) or school, if any,
+to sign a "copyright disclaimer" for the program, if necessary. For more information
+on this, and how to apply and follow the GNU GPL, see <https://www.gnu.org/licenses/>.
+
+================================================================================
+                    FINAL SIGNATURE AND ATTESTATION OF AUTHOR
+================================================================================
+
+Executed and promulgated under the authoritative seal and signature of:
+Primary Maintainer & Author: d0x-dev
+Electronic Verification:     tstarkx103@gmail.com
+Canonical Project URI:       https://github.com/d0x-dev/AirFlix
+Date of Ratification:        November 28, 2026
