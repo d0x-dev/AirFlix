@@ -1,4 +1,4 @@
-export type RpcOperation = 'fetch' | 'getBaseUrl' | 'openWebView' | 'crypto';
+export type RpcOperation = 'fetch' | 'getBaseUrl' | 'openWebView' | 'crypto' | 'kvStore' | 'getCookies';
 
 export type SerializedBody =
   | {kind: 'none'}
