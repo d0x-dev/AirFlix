@@ -1,5 +1,6 @@
 package dev.airflix.nativeapp.ui.screens
 
+import android.content.res.Configuration
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
@@ -35,6 +36,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
@@ -68,7 +70,6 @@ internal fun BlackGlassSurface(
         modifier = modifier
             .clip(shape)
             .background(glass)
-            .border(0.5.dp, Color.White.copy(alpha = 0.15f), shape)
             .pressAction(enabled = enabled, onClick = click)
             .then(if (label.isNotEmpty()) Modifier.semantics { contentDescription = label } else Modifier),
         contentAlignment = Alignment.Center,
@@ -410,6 +411,7 @@ internal fun VideoOverlay(
     onLockChanged: (Boolean) -> Unit = {},
     portraitFullscreen: Boolean = false,
 ) {
+    val isPortrait = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
     var visible by remember(player) { mutableStateOf(true) }
     var touch by remember { mutableIntStateOf(0) }
     var preview by remember(player) { mutableStateOf<Long?>(null) }
@@ -574,7 +576,7 @@ internal fun VideoOverlay(
             exit = fadeOut(),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .then(if (portraitFullscreen) Modifier.navigationBarsPadding() else Modifier.displayCutoutPadding())
+                .then(if (portraitFullscreen || isPortrait) Modifier.navigationBarsPadding() else Modifier.displayCutoutPadding())
                 .padding(bottom = 28.dp),
         ) {
             BlackGlassVectorPill("unlock", "Unlock", "Unlock controls") {
@@ -607,7 +609,7 @@ internal fun VideoOverlay(
                             .align(Alignment.TopCenter)
                             .fillMaxWidth()
                             .then(
-                                if (portraitFullscreen) Modifier.statusBarsPadding()
+                                if (portraitFullscreen || isPortrait) Modifier.statusBarsPadding()
                                 else Modifier.displayCutoutPadding()
                             )
                             .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -658,6 +660,7 @@ internal fun VideoOverlay(
                     Row(
                         Modifier.align(Alignment.TopCenter)
                             .fillMaxWidth()
+                            .then(if (isPortrait) Modifier.statusBarsPadding() else Modifier)
                             .padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -715,26 +718,26 @@ internal fun VideoOverlay(
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement =
-                                Arrangement.spacedBy(if (fullscreen) 32.dp else 18.dp),
+                                Arrangement.spacedBy(if (fullscreen && !isPortrait) 28.dp else 18.dp),
                         ) {
                             TransportWatchIcon(
                                 R.drawable.flow_previous,
                                 "Previous",
-                                if (fullscreen) 60 else 51,
+                                if (fullscreen && !isPortrait) 48 else 42,
                                 onPrevious != null,
                             ) {
                                 onPrevious?.invoke()
                             }
                             if (buffering)
                                 Box(
-                                    Modifier.size(if (fullscreen) 78.dp else 66.dp)
+                                    Modifier.size((if (fullscreen && !isPortrait) 64 else 54).dp)
                                         .background(glass, CircleShape),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     CircularProgressIndicator(
-                                        Modifier.size(30.dp),
+                                        Modifier.size(26.dp),
                                         color = Color.White,
-                                        strokeWidth = 3.dp,
+                                        strokeWidth = 2.5.dp,
                                     )
                                 }
                             else
@@ -744,7 +747,7 @@ internal fun VideoOverlay(
                                         R.drawable.replay
                                     else R.drawable.flow_play,
                                     if (playing) "Pause" else "Play",
-                                    if (fullscreen) 78 else 66,
+                                    if (fullscreen && !isPortrait) 64 else 54,
                                     player != null,
                                     strong = true,
                                 ) {
@@ -764,7 +767,7 @@ internal fun VideoOverlay(
                             TransportWatchIcon(
                                 R.drawable.flow_next,
                                 "Next",
-                                if (fullscreen) 60 else 51,
+                                if (fullscreen && !isPortrait) 48 else 42,
                                 onNext != null,
                             ) {
                                 onNext?.invoke()
@@ -781,7 +784,7 @@ internal fun VideoOverlay(
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
                             .then(
-                                if (portraitFullscreen) Modifier.navigationBarsPadding()
+                                if (portraitFullscreen || isPortrait) Modifier.navigationBarsPadding()
                                 else Modifier.displayCutoutPadding()
                             )
                             .padding(horizontal = 18.dp, vertical = 14.dp),
@@ -841,7 +844,6 @@ internal fun VideoOverlay(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(50))
                                     .background(glass)
-                                    .border(0.5.dp, Color.White.copy(alpha = 0.15f), RoundedCornerShape(50))
                                     .padding(horizontal = 8.dp, vertical = 4.dp)
                                     .horizontalScroll(rememberScrollState()),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
