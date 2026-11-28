@@ -224,6 +224,15 @@ const providerContext = Object.freeze({
     rpc<string>('getBaseUrl', {providerValue}),
   openWebView: (url: string, options?: unknown) =>
     rpc('openWebView', {url, options}),
+  getCookies: (url: string) => rpc<string>('getCookies', {url}),
+  kvStore: Object.freeze({
+    get: <T = unknown>(key: string) => rpc<T | null>('kvStore', {action: 'get', key}),
+    set: (key: string, value: unknown) =>
+      rpc<boolean>('kvStore', {action: 'set', key, value}),
+    delete: (key: string) => rpc<boolean>('kvStore', {action: 'delete', key}),
+    keys: () => rpc<string[]>('kvStore', {action: 'keys'}),
+    clear: () => rpc<boolean>('kvStore', {action: 'clear'}),
+  }),
 });
 
 const executeProvider = async (
@@ -293,7 +302,23 @@ const executeProvider = async (
 
   const moduleExports = module.exports as Record<string, unknown>;
   if (!exportName) {
-    return moduleExports;
+    const resolvedExports: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(moduleExports)) {
+      if (typeof value === 'function') {
+        try {
+          resolvedExports[key] = await value({
+            ...args,
+            signal: new AbortController().signal,
+            providerContext: context,
+          });
+        } catch {
+          resolvedExports[key] = value;
+        }
+      } else {
+        resolvedExports[key] = value;
+      }
+    }
+    return resolvedExports;
   }
   const providerFunction = moduleExports[exportName];
   if (typeof providerFunction !== 'function') {
