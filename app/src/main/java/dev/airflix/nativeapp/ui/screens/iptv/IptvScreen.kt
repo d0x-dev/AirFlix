@@ -139,7 +139,7 @@ internal fun IptvScreen() {
                     TvSection.Series -> "series"
                     else -> "shows"
                 }
-                categoryPrograms = tvScheduleService.getProgramsForCategory(catKey, visible)
+                categoryPrograms = tvScheduleService.getProgramsForCategory(catKey, visible, selectedCountry)
             } catch (_: Exception) {
                 categoryPrograms = emptyList()
             } finally {

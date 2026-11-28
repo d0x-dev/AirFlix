@@ -576,7 +576,7 @@ internal fun VideoOverlay(
             exit = fadeOut(),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .then(if (portraitFullscreen || isPortrait) Modifier.navigationBarsPadding() else Modifier.displayCutoutPadding())
+                .then(if (portraitFullscreen) Modifier.navigationBarsPadding() else Modifier.displayCutoutPadding())
                 .padding(bottom = 28.dp),
         ) {
             BlackGlassVectorPill("unlock", "Unlock", "Unlock controls") {
@@ -609,7 +609,7 @@ internal fun VideoOverlay(
                             .align(Alignment.TopCenter)
                             .fillMaxWidth()
                             .then(
-                                if (portraitFullscreen || isPortrait) Modifier.statusBarsPadding()
+                                if (portraitFullscreen) Modifier.statusBarsPadding()
                                 else Modifier.displayCutoutPadding()
                             )
                             .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -660,7 +660,6 @@ internal fun VideoOverlay(
                     Row(
                         Modifier.align(Alignment.TopCenter)
                             .fillMaxWidth()
-                            .then(if (isPortrait) Modifier.statusBarsPadding() else Modifier)
                             .padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -784,7 +783,7 @@ internal fun VideoOverlay(
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
                             .then(
-                                if (portraitFullscreen || isPortrait) Modifier.navigationBarsPadding()
+                                if (portraitFullscreen) Modifier.navigationBarsPadding()
                                 else Modifier.displayCutoutPadding()
                             )
                             .padding(horizontal = 18.dp, vertical = 14.dp),
