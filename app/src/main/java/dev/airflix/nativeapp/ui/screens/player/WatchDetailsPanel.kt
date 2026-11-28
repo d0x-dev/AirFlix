@@ -1,30 +1,41 @@
 package dev.airflix.nativeapp.ui.screens
 
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.animation.animateColorAsState
+import android.content.Context
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import coil.compose.AsyncImage
+import dev.airflix.nativeapp.IptvChannel
 import dev.airflix.nativeapp.ProviderContentRef
 import dev.airflix.nativeapp.R
+import dev.airflix.nativeapp.TvProgram
+import dev.airflix.nativeapp.TvScheduleService
 
 private val secondaryInk = Color(0xffbbc0cc)
 private val pill = RoundedCornerShape(50)
@@ -43,6 +54,26 @@ internal fun WatchDetailsPanel(
 ) {
     val shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
     var expanded by remember(title) { mutableStateOf(false) }
+    val isTv = remember(choices) { choices.any { it.type.equals("tv", true) || it.type.equals("channel", true) } }
+    val context = LocalContext.current
+    val tvScheduleService = remember(context) { TvScheduleService(context) }
+    var liveProgram by remember(title, current?.link) { mutableStateOf<TvProgram?>(null) }
+
+    LaunchedEffect(isTv, title, current?.link) {
+        if (isTv) {
+            val channelName = current?.title ?: title
+            val channelCountry = current?.group ?: provider
+            val dummyChannel = IptvChannel(
+                name = channelName,
+                url = current?.link.orEmpty(),
+                country = channelCountry,
+                logo = current?.image.orEmpty(),
+                headers = emptyMap(),
+            )
+            liveProgram = tvScheduleService.getCurrentProgram(dummyChannel)
+        }
+    }
+
     val tags = remember(title, provider, current) {
         val description = listOf(title, current?.title, current?.group, current?.description).joinToString(" ")
         (listOf(provider) + current?.group.orEmpty().split('•', '·', '|').map(String::trim) + formatTags.findAll(description).map { it.value }.toList())
@@ -57,22 +88,30 @@ internal fun WatchDetailsPanel(
         }
         LazyColumn(Modifier.springEdge(), contentPadding = PaddingValues(start = 17.dp, end = 17.dp, bottom = 20.dp)) {
             item {
-                Row(Modifier.springEdge(horizontal = true).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                    tags.forEach { tag ->
-                        Text(tag, Modifier.background(glassFill, pill).border(.7.dp, glassEdge, pill)
-                            .padding(horizontal = 11.dp, vertical = 5.dp), color = Color.White, fontSize = 11.sp)
+                if (isTv) {
+                    LiveTvProgramGlassCard(
+                        program = liveProgram,
+                        channelTitle = current?.title ?: title,
+                        channelCountry = current?.group ?: provider,
+                    )
+                } else {
+                    Row(Modifier.springEdge(horizontal = true).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                        tags.forEach { tag ->
+                            Text(tag, Modifier.background(glassFill, pill).border(.7.dp, glassEdge, pill)
+                                .padding(horizontal = 11.dp, vertical = 5.dp), color = Color.White, fontSize = 11.sp)
+                        }
                     }
+                    if (synopsis.isNotBlank()) Text(synopsis, Modifier.fillMaxWidth().clickable { expanded = !expanded }
+                        .padding(top = 12.dp), color = secondaryInk, fontSize = 13.sp, lineHeight = 18.sp,
+                        maxLines = if (expanded) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis)
+                    Row(Modifier.fillMaxWidth().padding(vertical = 17.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (onSave != null) GlassAction(if (saved) "Saved" else "Watchlist", R.drawable.watch_bookmark, Modifier.weight(1f), onSave)
+                        GlassAction("Download", R.drawable.ic_download, Modifier.weight(1f), onDownload)
+                        GlassAction("Share", R.drawable.ic_share, Modifier.weight(.85f), share)
+                    }
+                    if (downloadStatus != null) Text(downloadStatus, Modifier.padding(bottom = 8.dp),
+                        color = secondaryInk, fontSize = 13.sp)
                 }
-                if (synopsis.isNotBlank()) Text(synopsis, Modifier.fillMaxWidth().clickable { expanded = !expanded }
-                    .padding(top = 12.dp), color = secondaryInk, fontSize = 13.sp, lineHeight = 18.sp,
-                    maxLines = if (expanded) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis)
-                Row(Modifier.fillMaxWidth().padding(vertical = 17.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (onSave != null) GlassAction(if (saved) "Saved" else "Watchlist", R.drawable.watch_bookmark, Modifier.weight(1f), onSave)
-                    GlassAction("Download", R.drawable.ic_download, Modifier.weight(1f), onDownload)
-                    GlassAction("Share", R.drawable.ic_share, Modifier.weight(.85f), share)
-                }
-                if (downloadStatus != null) Text(downloadStatus, Modifier.padding(bottom = 8.dp),
-                    color = secondaryInk, fontSize = 13.sp)
             }
             if (choices.isNotEmpty()) item {
                 val isTv = choices.any { it.type.equals("tv", true) || it.type.equals("channel", true) }
@@ -187,5 +226,174 @@ internal fun Modifier.watchAmbient(frame: ImageBitmap?, panel: Boolean) = drawWi
         drawRect(Color(0xff191a20))
         if (frame != null) drawImage(frame, dstSize = area, filterQuality = FilterQuality.Medium)
         drawRect(shade)
+    }
+}
+
+@Composable
+private fun LiveTvProgramGlassCard(
+    program: TvProgram?,
+    channelTitle: String,
+    channelCountry: String,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val cardShape = RoundedCornerShape(18.dp)
+    val cardFill = Brush.verticalGradient(
+        listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.04f))
+    )
+    val cardEdge = Color.White.copy(alpha = 0.16f)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
+            .clip(cardShape)
+            .background(cardFill)
+            .border(0.8.dp, cardEdge, cardShape)
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        // Top Status Header: Pulsating LIVE dot + ON AIR NOW + Time Range
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                val infiniteTransition = rememberInfiniteTransition(label = "tv_dot")
+                val alpha by infiniteTransition.animateFloat(
+                    initialValue = 0.4f,
+                    targetValue = 1f,
+                    animationSpec = infiniteRepeatable(
+                        animation = tween(800, easing = LinearEasing),
+                        repeatMode = RepeatMode.Reverse,
+                    ),
+                    label = "alpha",
+                )
+                Box(
+                    modifier = Modifier
+                        .size(7.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFFE50914).copy(alpha = alpha)),
+                )
+                Text(
+                    text = "ON AIR NOW",
+                    color = Color(0xFFFF5252),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.8.sp,
+                )
+            }
+
+            val timeRange = program?.formattedTimeRange()
+            if (!timeRange.isNullOrBlank()) {
+                Text(
+                    text = timeRange,
+                    color = Color.White.copy(alpha = 0.70f),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+            }
+        }
+
+        // Program Content Row: Poster Thumbnail + Title + Categories + Progress
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.Top,
+        ) {
+            if (!program?.image.isNullOrBlank()) {
+                Box(
+                    modifier = Modifier
+                        .width(72.dp)
+                        .height(96.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(Color.Black.copy(alpha = 0.5f))
+                        .border(0.5.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(10.dp)),
+                ) {
+                    AsyncImage(
+                        model = program.image,
+                        contentDescription = program.title,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop,
+                    )
+                }
+            }
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+                Text(
+                    text = program?.title ?: channelTitle,
+                    color = Color.White,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+
+                if (program?.categories?.isNotEmpty() == true) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        program.categories.take(2).forEach { cat ->
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(Color.White.copy(alpha = 0.10f))
+                                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                            ) {
+                                Text(
+                                    text = cat.replaceFirstChar { it.uppercase() },
+                                    color = Color.White.copy(alpha = 0.85f),
+                                    fontSize = 10.5.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            }
+                        }
+                    }
+                }
+
+                if (program != null) {
+                    val progress = program.progressFraction()
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(3.dp),
+                    ) {
+                        LinearProgressIndicator(
+                            progress = { progress },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(3.5.dp)
+                                .clip(RoundedCornerShape(2.dp)),
+                            color = Color(0xFF0A84FF),
+                            trackColor = Color.White.copy(alpha = 0.12f),
+                        )
+                    }
+                }
+            }
+        }
+
+        // Synopsis / About Description
+        val description = program?.description.orEmpty().ifBlank {
+            "Live streaming broadcast on $channelTitle from $channelCountry."
+        }
+        Text(
+            text = description,
+            color = Color.White.copy(alpha = 0.75f),
+            fontSize = 12.5.sp,
+            lineHeight = 17.sp,
+            maxLines = if (expanded) Int.MAX_VALUE else 3,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { expanded = !expanded },
+        )
     }
 }

@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -41,6 +42,8 @@ import dev.airflix.nativeapp.IptvChannel
 import dev.airflix.nativeapp.IptvRepository
 import dev.airflix.nativeapp.R
 import dev.airflix.nativeapp.Source
+import dev.airflix.nativeapp.TvProgram
+import dev.airflix.nativeapp.TvScheduleService
 import dev.airflix.nativeapp.ui.screens.AirFlixShimmer
 import dev.airflix.nativeapp.ui.screens.StreamTarget
 import dev.airflix.nativeapp.ui.screens.AirFlixCardShape
@@ -55,6 +58,13 @@ import dev.airflix.nativeapp.ui.screens.springEdge
 import kotlinx.coroutines.CancellationException
 
 private const val ALL_COUNTRIES = "All countries"
+
+internal enum class TvSection(val label: String) {
+    Channels("Channels"),
+    Shows("Shows"),
+    Movies("Movies"),
+    Series("Series"),
+}
 
 private val POPULAR_COUNTRIES = listOf(
     "India",
@@ -75,8 +85,10 @@ private val POPULAR_COUNTRIES = listOf(
 internal fun IptvScreen() {
     val context = LocalContext.current
     val repository = remember(context) { IptvRepository(context) }
+    val tvScheduleService = remember(context) { TvScheduleService(context) }
     var channels by remember { mutableStateOf(emptyList<IptvChannel>()) }
     var selectedCountry by rememberSaveable { mutableStateOf(ALL_COUNTRIES) }
+    var section by rememberSaveable { mutableStateOf(TvSection.Channels) }
     var query by rememberSaveable { mutableStateOf("") }
     var countryPickerOpen by remember { mutableStateOf(false) }
     var countrySearchQuery by remember { mutableStateOf("") }
@@ -84,6 +96,8 @@ internal fun IptvScreen() {
     var loading by remember { mutableStateOf(true) }
     var failed by remember { mutableStateOf(false) }
     var refresh by remember { mutableIntStateOf(0) }
+    var categoryPrograms by remember { mutableStateOf(emptyList<TvProgram>()) }
+    var categoryLoading by remember { mutableStateOf(false) }
 
     val countries = remember(channels) {
         channels.groupingBy { it.country }.eachCount().entries
@@ -115,6 +129,25 @@ internal fun IptvScreen() {
             .toList()
     }
 
+    LaunchedEffect(section, selectedCountry, channels, refresh) {
+        if (section != TvSection.Channels && visible.isNotEmpty()) {
+            categoryLoading = true
+            try {
+                val catKey = when (section) {
+                    TvSection.Shows -> "shows"
+                    TvSection.Movies -> "movies"
+                    TvSection.Series -> "series"
+                    else -> "shows"
+                }
+                categoryPrograms = tvScheduleService.getProgramsForCategory(catKey, visible)
+            } catch (_: Exception) {
+                categoryPrograms = emptyList()
+            } finally {
+                categoryLoading = false
+            }
+        }
+    }
+
     Column(
         Modifier
             .fillMaxSize()
@@ -124,7 +157,7 @@ internal fun IptvScreen() {
         PageHeader(
             title = "TV",
             action = {
-                IconButton(onClick = { refresh++ }, enabled = !loading) {
+                IconButton(onClick = { refresh++ }, enabled = !loading && !categoryLoading) {
                     Icon(
                         painter = painterResource(R.drawable.provider_refresh),
                         contentDescription = "Refresh TV channels",
@@ -134,6 +167,34 @@ internal fun IptvScreen() {
                 }
             }
         )
+
+        // Sub-Navigation Tabs: [ Channels | Shows | Movies | Series ]
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            TvSection.values().forEach { sec ->
+                val isSelected = section == sec
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(34.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (isSelected) Color.White else Color.White.copy(alpha = 0.08f))
+                        .clickable { section = sec },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = sec.label,
+                        color = if (isSelected) Color.Black else Color.White,
+                        fontSize = 13.sp,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                    )
+                }
+            }
+        }
 
         // Search Bar
         OutlinedTextField(
@@ -218,43 +279,96 @@ internal fun IptvScreen() {
                 Modifier.fillMaxSize(),
                 action = { TextButton(onClick = { refresh++ }) { Text("Retry", color = Color.White) } },
             )
-        } else if (visible.isEmpty()) {
-            LibraryEmptyState(
-                R.drawable.provider_search,
-                "No channels found",
-                if (channels.isEmpty()) "The worldwide channel list is empty." else "Try searching for a different channel or country.",
-                Modifier.fillMaxSize(),
-            )
-        } else {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = if (selectedCountry == ALL_COUNTRIES) "Worldwide Channels" else selectedCountry,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+        } else if (section == TvSection.Channels) {
+            if (visible.isEmpty()) {
+                LibraryEmptyState(
+                    R.drawable.provider_search,
+                    "No channels found",
+                    if (channels.isEmpty()) "The worldwide channel list is empty." else "Try searching for a different channel or country.",
+                    Modifier.fillMaxSize(),
                 )
-                Text(
-                    text = "${visible.size} channels",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = Color.White.copy(alpha = 0.5f),
-                )
-            }
+            } else {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 18.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = if (selectedCountry == ALL_COUNTRIES) "Worldwide Channels" else selectedCountry,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White,
+                    )
+                    Text(
+                        text = "${visible.size} channels",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Color.White.copy(alpha = 0.5f),
+                    )
+                }
 
-            LazyColumn(
-                Modifier
-                    .fillMaxSize()
-                    .springEdge(),
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 80.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                items(visible, key = { it.country + "|" + it.url }) { channel ->
-                    ChannelCard(channel) { selectedChannel = channel }
+                LazyColumn(
+                    Modifier
+                        .fillMaxSize()
+                        .springEdge(),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 80.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    items(visible, key = { it.country + "|" + it.url }) { channel ->
+                        ChannelCard(channel) { selectedChannel = channel }
+                    }
+                }
+            }
+        } else {
+            // Programs view for Shows / Movies / Series
+            if (categoryLoading && categoryPrograms.isEmpty()) {
+                IptvSkeletonLoading()
+            } else if (categoryPrograms.isEmpty()) {
+                LibraryEmptyState(
+                    R.drawable.provider_search,
+                    "No ${section.label.lowercase()} airing right now",
+                    "Try selecting a different country or refresh the schedule.",
+                    Modifier.fillMaxSize(),
+                )
+            } else {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 18.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = "Airing ${section.label}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White,
+                    )
+                    Text(
+                        text = "${categoryPrograms.size} programs",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Color.White.copy(alpha = 0.5f),
+                    )
+                }
+
+                LazyColumn(
+                    Modifier
+                        .fillMaxSize()
+                        .springEdge(),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 80.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    items(categoryPrograms, key = { it.id + it.title }) { program ->
+                        TvProgramCard(program) {
+                            val targetChannel = program.streamChannel ?: visible.firstOrNull {
+                                it.name.contains(program.channelName, true)
+                            } ?: visible.firstOrNull()
+                            if (targetChannel != null) {
+                                selectedChannel = targetChannel
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -547,6 +661,157 @@ private fun ChannelCard(channel: IptvChannel, onPlay: () -> Unit) {
                 Icon(
                     painter = painterResource(R.drawable.flow_play),
                     contentDescription = "Play ${channel.name}",
+                    modifier = Modifier.size(16.dp),
+                    tint = Color.White,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TvProgramCard(
+    program: TvProgram,
+    onClick: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        color = AirFlixSurface,
+        shape = AirFlixCardShape,
+        border = BorderStroke(0.6.dp, AirFlixEdge),
+    ) {
+        Row(
+            Modifier
+                .heightIn(min = 82.dp)
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            // Program Image or Channel Logo
+            Box(
+                Modifier
+                    .size(width = 64.dp, height = 74.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color.Black.copy(alpha = 0.45f))
+                    .border(0.5.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(12.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (!program.image.isNullOrBlank()) {
+                    AsyncImage(
+                        model = program.image,
+                        contentDescription = program.title,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop,
+                    )
+                } else if (program.streamChannel?.logo?.isNotBlank() == true) {
+                    AsyncImage(
+                        model = program.streamChannel.logo,
+                        contentDescription = program.channelName,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(6.dp),
+                        contentScale = ContentScale.Fit,
+                    )
+                } else {
+                    AirFlixIcon("tv", size = 26.dp, color = Color.White.copy(alpha = 0.65f))
+                }
+            }
+
+            // Details
+            Column(
+                Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    text = program.title,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.5.sp,
+                    color = Color.White,
+                )
+
+                // Channel name and Time
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    LiveBadge()
+
+                    Text(
+                        text = program.channelName,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = Color.White.copy(alpha = 0.85f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+
+                    val timeRange = program.formattedTimeRange()
+                    if (timeRange.isNotBlank()) {
+                        Text(
+                            text = timeRange,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontSize = 10.sp,
+                            color = Color.White.copy(alpha = 0.50f),
+                            maxLines = 1,
+                        )
+                    }
+                }
+
+                if (program.categories.isNotEmpty()) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        program.categories.take(2).forEach { cat ->
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(Color.White.copy(alpha = 0.08f))
+                                    .padding(horizontal = 5.dp, vertical = 1.5.dp),
+                            ) {
+                                Text(
+                                    text = cat.replaceFirstChar { it.uppercase() },
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontSize = 9.5.sp,
+                                    color = Color.White.copy(alpha = 0.70f),
+                                    maxLines = 1,
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Air progress
+                val progress = program.progressFraction()
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(2.5.dp)
+                        .clip(RoundedCornerShape(1.dp)),
+                    color = Color(0xFF0A84FF),
+                    trackColor = Color.White.copy(alpha = 0.10f),
+                )
+            }
+
+            // Play Icon Button
+            Box(
+                Modifier
+                    .size(38.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.12f))
+                    .border(0.5.dp, Color.White.copy(alpha = 0.20f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.flow_play),
+                    contentDescription = "Watch on ${program.channelName}",
                     modifier = Modifier.size(16.dp),
                     tint = Color.White,
                 )
