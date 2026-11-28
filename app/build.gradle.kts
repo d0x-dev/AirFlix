@@ -10,8 +10,8 @@ android {
         applicationId = "com.airflix"
         minSdk = 24
         targetSdk = 35
-        versionCode = 200
-        versionName = "1.1.0"
+        versionCode = 201
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures {

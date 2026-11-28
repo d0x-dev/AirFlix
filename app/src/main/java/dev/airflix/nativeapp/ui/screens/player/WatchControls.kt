@@ -376,6 +376,7 @@ internal fun AirFlixSeekBar(
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun VideoOverlay(
     player: Player?,
@@ -569,6 +570,18 @@ internal fun VideoOverlay(
     Box(Modifier.fillMaxSize()) {
         Box(gesture)
 
+        val portraitTopInset = if (portraitFullscreen) {
+            val statusBar = WindowInsets.statusBarsIgnoringVisibility.asPaddingValues().calculateTopPadding()
+            val cutout = WindowInsets.displayCutout.asPaddingValues().calculateTopPadding()
+            maxOf(statusBar, cutout, 72.dp)
+        } else 0.dp
+
+        val portraitBottomInset = if (portraitFullscreen) {
+            val navBar = WindowInsets.navigationBarsIgnoringVisibility.asPaddingValues().calculateBottomPadding()
+            val cutout = WindowInsets.displayCutout.asPaddingValues().calculateBottomPadding()
+            maxOf(navBar, cutout, 24.dp)
+        } else 0.dp
+
         // Locked Screen Overlay -> Unlock Pill
         AnimatedVisibility(
             visible = locked && visible,
@@ -576,7 +589,10 @@ internal fun VideoOverlay(
             exit = fadeOut(),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .then(if (portraitFullscreen) Modifier.navigationBarsPadding() else Modifier.displayCutoutPadding())
+                .then(
+                    if (portraitFullscreen) Modifier.padding(bottom = portraitBottomInset)
+                    else Modifier.displayCutoutPadding()
+                )
                 .padding(bottom = 28.dp),
         ) {
             BlackGlassVectorPill("unlock", "Unlock", "Unlock controls") {
@@ -609,7 +625,7 @@ internal fun VideoOverlay(
                             .align(Alignment.TopCenter)
                             .fillMaxWidth()
                             .then(
-                                if (portraitFullscreen) Modifier.statusBarsPadding()
+                                if (portraitFullscreen) Modifier.padding(top = portraitTopInset)
                                 else Modifier.displayCutoutPadding()
                             )
                             .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -783,7 +799,7 @@ internal fun VideoOverlay(
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
                             .then(
-                                if (portraitFullscreen) Modifier.navigationBarsPadding()
+                                if (portraitFullscreen) Modifier.padding(bottom = portraitBottomInset)
                                 else Modifier.displayCutoutPadding()
                             )
                             .padding(horizontal = 18.dp, vertical = 14.dp),
